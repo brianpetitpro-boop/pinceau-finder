@@ -40,15 +40,32 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <button class="tab" data-tab="data">▤ Mes pinceaux</button>
 </div>
 
-<section id="add" class="page">
+// HTML de la page recherche 
+<section id="search" class="page">
+<div class="card">
+<h2>Retrouver un pinceau</h2>
+<label for="query">Code-barres, référence, marque ou famille</label>
+<input id="query" placeholder="Saisir ou scanner une référence">
+<div class="actions"><button class="primary" id="searchBtn">Rechercher</button><button class="secondary" type="button" id="openScanner">▣ Scanner</button></div>
+<div class="card hidden" id="scannerCard">
+<h2>Scanner le code-barres</h2>
+<video id="video" playsinline muted></video>
+<div id="scanStatus">Autorise l'accès à la caméra si ton navigateur le demande.</div>
+<div class="actions"><button class="danger" id="closeScanner">Fermer le scanner</button></div>
+</div>
+</div>
+</section>
+
+ //HTML de la page ajouter
+<section id="add" class="page hidden">
 <div class="card">
 <h2 id="formTitle">Enregistrer un pinceau</h2>
 <input type="hidden" id="editId">
 <div class="grid">
-<div><label for="column">Colonne *</label><input id="column" inputmode="numeric" placeholder="Ex. 07"></div>
+<div><label for="column">Colonne *</label><input id="column" inputmode="numeric" placeholder="Ex. 7"></div>
 <div><label for="line">Ligne *</label><input id="line" inputmode="numeric" placeholder="Ex. 12"></div>
 </div>
-<label for="family">Numéro de série / famille de pinceaux</label><input id="family" placeholder="Ex. Série 250">
+<label for="family">Numéro de série / famille de pinceaux</label><input id="family" placeholder="Ex. 8030">
 <label for="brand">Marque</label><input id="brand" placeholder="Nom de la marque">
 <label for="type">Typologie</label>
 <select id="type"><option value="Huile / Acrylique">Huile / Acrylique</option><option value="Aquarelle">Aquarelle</option><option value="Multi-Technique">Multi-Technique</option><option value="Scolaire">Scolaire</option></select>
@@ -64,23 +81,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <div id="scanStatus">Autorise l'accès à la caméra si ton navigateur le demande.</div>
 <div class="actions"><button class="danger" id="closeScanner">Fermer le scanner</button></div>
 </div>
-</section>
+</section> 
 
-<section id="search" class="page hidden">
-<div class="card">
-<h2>Retrouver un pinceau</h2>
-<label for="query">Code-barres, référence, marque ou famille</label>
-<input id="query" placeholder="Saisir ou scanner une référence">
-<div class="actions"><button class="primary" id="searchBtn">Rechercher</button><button class="secondary" type="button" id="openScanner">▣ Scanner</button></div>
-<div class="card hidden" id="scannerCard">
-<h2>Scanner le code-barres</h2>
-<video id="video" playsinline muted></video>
-<div id="scanStatus">Autorise l'accès à la caméra si ton navigateur le demande.</div>
-<div class="actions"><button class="danger" id="closeScanner">Fermer le scanner</button></div>
-</div>
-</div>
-</section>
-
+ //HTML de la page Mes pinceaux 
 <section id="data" class="page hidden">
 <div class="card">
 <h2>Base de données</h2>
