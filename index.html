@@ -72,7 +72,12 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <label for="query">Code-barres, référence, marque ou famille</label>
 <input id="query" placeholder="Saisir ou scanner une référence">
 <div class="actions"><button class="primary" id="searchBtn">Rechercher</button><button class="secondary" type="button" id="openScanner">▣ Scanner</button></div>
-<div id="searchResults"></div>
+<div class="card hidden" id="scannerCard">
+<h2>Scanner le code-barres</h2>
+<video id="video" playsinline muted></video>
+<div id="scanStatus">Autorise l'accès à la caméra si ton navigateur le demande.</div>
+<div class="actions"><button class="danger" id="closeScanner">Fermer le scanner</button></div>
+</div>
 </div>
 </section>
 
