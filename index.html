@@ -46,7 +46,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <div class="card">
 <h2>Retrouver un pinceau</h2>
 <label for="query">Code-barres, référence, marque ou famille</label>
-<input id="barcode" inputmode="numeric" placeholder="Saisir le code-barres">
+<input id="query" inputmode="numeric" placeholder="Saisir le code-barres">
 <div class="actions"><button class="primary" id="searchBtn">Rechercher</button><button class="secondary" type="button" id="openScanner">▣ Scanneur video</button></div>
 <div class="card hidden" id="scannerCard">
 <h2>Scanner le code-barres</h2>
@@ -75,12 +75,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <label for="reference">Référence magasin</label><input id="reference" placeholder="Saisir la référence magasin">
 <div class="actions"><button class="primary" id="save">Enregistrer</button><button class="secondary hidden" id="cancelEdit">Annuler</button></div>
 <p class="small">Après chaque enregistrement, la colonne, la ligne, la famille, la marque et la typologie restent renseignées pour le pinceau suivant. Seuls le code-barres et la référence sont remis à zéro.</p>
-</div>
-<div class="card" id="scannerCard">
-<h2>Scanner le code-barres</h2>
-<video id="video" playsinline muted></video>
-<div id="scanStatus">Autorise l'accès à la caméra si ton navigateur le demande.</div>
-<div class="actions"><button class="danger" id="closeScanner">Fermer le scanner</button></div>
 </div>
 </section> 
 
