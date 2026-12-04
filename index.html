@@ -32,7 +32,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 </style>
 </head>
 <body>
-<header><h1>PINCEAU FINDER</h1><p>Référencement et localisation du rayon</p></header>
+<header><h1>OU EST CE PINCEAU ?</h1><p>Dis moi grand fou, où est ce beau et merveilleux pinceau ?</p></header>
 <main>
 <div class="tabs">
 <button class="tab active" data-tab="add">＋ Ajouter</button>
@@ -51,7 +51,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <label for="family">Numéro de série / famille de pinceaux</label><input id="family" placeholder="Ex. Série 250">
 <label for="brand">Marque</label><input id="brand" placeholder="Nom de la marque">
 <label for="type">Typologie</label>
-<select id="type"><option value="Huile / Acrylique">Huile / Acrylique</option><option value="Aquarelle">Aquarelle</option></select>
+<select id="type"><option value="Huile / Acrylique">Huile / Acrylique</option><option value="Aquarelle">Aquarelle</option><option value="Multi-Technique">Multi-Technique</option><option value="Scolaire">Scolaire</option></select>
 <label for="barcode">Code-barres</label>
 <div class="grid"><input id="barcode" inputmode="numeric" placeholder="Saisir le code-barres"><button class="secondary" type="button" id="openScanner">▣ Scanner</button></div>
 <label for="reference">Référence magasin</label><input id="reference" placeholder="Saisir la référence magasin">
@@ -71,7 +71,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <h2>Retrouver un pinceau</h2>
 <label for="query">Code-barres, référence, marque ou famille</label>
 <input id="query" placeholder="Saisir ou scanner une référence">
-<div class="actions"><button class="primary" id="searchBtn">Rechercher</button><button class="secondary" id="searchScan">▣ Scanner</button></div>
+<div class="actions"><button class="primary" id="searchBtn">Rechercher</button><button class="secondary" id="openScanner">▣ Scanner</button></div>
 <div id="searchResults"></div>
 </div>
 </section>
@@ -87,7 +87,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <div id="records"></div>
 </section>
 </main>
-<footer>Version 1.2 · Demande d’accès caméra et diagnostic</footer>
+<footer>Version 1.3</footer>
 
 <script>
 const KEY='pinceauFinder.records.v1';
