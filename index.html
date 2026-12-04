@@ -46,7 +46,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <div class="card">
 <h2>Retrouver un pinceau</h2>
 <label for="query">Code-barres, référence, marque ou famille</label>
-<input id="query" placeholder="Saisir ou scanner une référence">
+<input id="barcode" inputmode="numeric" placeholder="Saisir le code-barres">
 <div class="actions"><button class="primary" id="searchBtn">Rechercher</button><button class="secondary" type="button" id="openScanner">▣ Scanneur video</button></div>
 <div class="card hidden" id="scannerCard">
 <h2>Scanner le code-barres</h2>
@@ -97,7 +97,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 </section>
  
 </main>
-<footer>Version 1.3</footer>
+<footer>Version 1.4</footer>
 
 <script>
 const KEY='pinceauFinder.records.v1';
