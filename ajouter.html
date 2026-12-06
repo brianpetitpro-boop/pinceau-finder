@@ -7,6 +7,56 @@
 <title>MAIS OU VA CE PINCEAU ? — Ajouter</title>
 <link rel="stylesheet" href="style.css?v=2">
  <link rel="icon" type="image/png" href="image_temporaire.png">
+ 
+<style>
+  #saveMessage.save-success {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #23834a;
+    font-weight: 600;
+    animation: save-message-in .35s ease-out both;
+  }
+
+  .success-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #e5f5e9;
+    animation: save-check-pop .4s ease-out both;
+  }
+
+  .success-check svg {
+    width: 15px;
+    height: 15px;
+    stroke: #23834a;
+    stroke-width: 2.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @keyframes save-message-in {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes save-check-pop {
+    from { opacity: 0; transform: scale(.45); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #saveMessage.save-success,
+    .success-check {
+      animation: none;
+    }
+  }
+</style>
+
 </head>
 <body>
 <header>
@@ -134,6 +184,33 @@ function fillForm(r){
  $("fibres_synthetiques").checked=!!r.fibres_synthetiques;
 }
 
+function showSaveSuccess() {
+  const message = $("saveMessage");
+
+  message.classList.remove("save-success");
+
+  message.innerHTML = `
+    <span class="success-check" aria-hidden="true">
+      <svg viewBox="0 0 16 16">
+        <path d="M3 8.5 6.3 12 13 4.5"/>
+      </svg>
+    </span>
+    <span>Pinceau enregistré avec succès !</span>
+  `;
+
+  message.classList.add("save-success");
+
+  if (showSaveSuccess.timer) {
+    clearTimeout(showSaveSuccess.timer);
+  }
+
+  showSaveSuccess.timer = setTimeout(() => {
+    message.classList.remove("save-success");
+    message.textContent = "";
+  }, 1500);
+}
+
+ 
 function resetAfterAdd(){
  $("code_barres").value="";
  $("reference_magasin").value="";
@@ -193,7 +270,7 @@ async function saveRecord(){
   location.href="index.html";
  }else{
   resetAfterAdd();
-  $("saveMessage").textContent="Pinceau enregistré.";
+  showSaveSuccess();
  }
 }
 
