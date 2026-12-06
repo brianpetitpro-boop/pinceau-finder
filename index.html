@@ -8,6 +8,29 @@
 <title>MAIS OU VA CE PINCEAU ? — Recherche</title>
 <link rel="stylesheet" href="style.css?v=2">
  <link rel="icon" type="image/png" href="image_temporaire.png">
+ <style>
+.party-particle {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 99999;
+  pointer-events: none;
+  font-size: var(--size);
+  animation: party-explosion var(--duration) cubic-bezier(.12,.75,.3,1) forwards;
+}
+
+@keyframes party-explosion {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(0deg);
+    opacity: 1;
+  }
+  75% { opacity: 1; }
+  100% {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rotation)) scale(.2);
+    opacity: 0;
+  }
+}
+</style>
 </head>
 <body>
 <header>
@@ -61,6 +84,13 @@
    <button class="danger" id="closeScanner">Fermer le scanner</button>
   </div>
  </div>
+
+ <div class="card" style="text-align:center;">
+  <button class="primary" id="partyBtn" type="button">
+    Besoin d'un peu de réconfort ?
+  </button>
+  <p class="small">Attention : aucune utilité. Beaucoup trop de joie.</p>
+</div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
