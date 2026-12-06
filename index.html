@@ -17,6 +17,7 @@
   pointer-events: none;
   font-size: var(--size);
   animation: party-explosion var(--duration) cubic-bezier(.12,.75,.3,1) forwards;
+  filter: drop-shadow(0 0 15px hotpink);
 }
 
 @keyframes party-explosion {
@@ -24,11 +25,42 @@
     transform: translate(-50%, -50%) scale(0) rotate(0deg);
     opacity: 1;
   }
-  75% { opacity: 1; }
+  20% {
+    opacity: 1;
+    scale: 1.5;
+  }
   100% {
-    transform: translate(var(--dx), var(--dy)) rotate(var(--rotation)) scale(.2);
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rotation));
     opacity: 0;
   }
+}
+
+.party-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  pointer-events: none;
+  background: linear-gradient(45deg, red, orange, yellow, lime, cyan, blue, magenta, red);
+  background-size: 400% 400%;
+  animation: rainbow-flash .5s ease-in-out 8;
+  opacity: .35;
+}
+
+@keyframes rainbow-flash {
+  0%, 100% { opacity: 0; background-position: 0% 50%; }
+  50% { opacity: .65; background-position: 100% 50%; }
+}
+
+.party-shake {
+  animation: party-shake .08s linear 35;
+}
+
+@keyframes party-shake {
+  0% { transform: translate(0,0) rotate(0); }
+  25% { transform: translate(8px,-6px) rotate(1deg); }
+  50% { transform: translate(-8px,6px) rotate(-1deg); }
+  75% { transform: translate(6px,8px) rotate(1deg); }
+  100% { transform: translate(-6px,-8px) rotate(-1deg); }
 }
 </style>
 </head>
@@ -247,28 +279,52 @@ $("closeScanner").onclick=()=>stopScanner();
 })().catch(e=>alert("Erreur de connexion à la base : "+e.message));
 
 $("partyBtn").onclick = () => {
-  const emojis = ["✨", "🌈", "⭐", "💖", "🎉", "💥", "🦄", "🌸", "💎", "🍭", "🎊", "🪩"];
+  const emojis = [
+    "✨","🌈","⭐","💖","🎉","💥","🦄","🌸","💎","🍭",
+    "🎊","🪩","🔥","👑","🌟","💫","🎆","🎇","🍬","🦋"
+  ];
 
-  // 180 particules. Oui, CENT QUATRE-VINGT.
-  for (let i = 0; i < 180; i++) {
-    const p = document.createElement("span");
-    p.className = "party-particle";
-    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+  // FLASH COSMIQUE
+  const flash = document.createElement("div");
+  flash.className = "party-flash";
+  document.body.appendChild(flash);
+  setTimeout(() => flash.remove(), 4200);
 
-    const angle = Math.random() * Math.PI * 2;
-    const distance = 150 + Math.random() * Math.max(window.innerWidth, window.innerHeight) * 0.8;
+  // TREMBLEMENT DE TERRE
+  document.body.classList.add("party-shake");
+  setTimeout(() => document.body.classList.remove("party-shake"), 3000);
 
-    p.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
-    p.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
-    p.style.setProperty("--rotation", `${Math.random() * 1440 - 720}deg`);
-    p.style.setProperty("--size", `${18 + Math.random() * 30}px`);
-    p.style.setProperty("--duration", `${1.2 + Math.random() * 1.8}s`);
+  // TROIS EXPLOSIONS DE 500 PARTICULES
+  const explosions = [
+    { x: 50, y: 50 },
+    { x: 20, y: 35 },
+    { x: 80, y: 65 }
+  ];
 
-    document.body.appendChild(p);
-    setTimeout(() => p.remove(), 3200);
-  }
+  explosions.forEach((origin, explosionIndex) => {
+    setTimeout(() => {
+      for (let i = 0; i < 500; i++) {
+        const p = document.createElement("span");
+        p.className = "party-particle";
+        p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 200 + Math.random() * Math.max(window.innerWidth, window.innerHeight) * 1.3;
+
+        p.style.left = origin.x + "%";
+        p.style.top = origin.y + "%";
+        p.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+        p.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
+        p.style.setProperty("--rotation", `${Math.random() * 2880 - 1440}deg`);
+        p.style.setProperty("--size", `${35 + Math.random() * 65}px`);
+        p.style.setProperty("--duration", `${2 + Math.random() * 3}s`);
+
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 5200);
+      }
+    }, explosionIndex * 450);
+  });
 };
- 
 </script>
 </body>
 </html>
