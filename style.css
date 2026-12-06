@@ -298,7 +298,7 @@ button:active,
 /* Fiches de pinceaux : fond neutre */
 
 .result {
-  background: #f1f1f1;
+  background: #fefefe;
   border: 1px solid #cccccc;
   border-radius: 12px;
   padding: 13px;
@@ -477,7 +477,7 @@ button:active,
 
 /* Les fiches restent toujours grises */
 .result {
-  background-color: #f1f1f1 !important;
+  background-color: #fefefe !important;
 }
 
 /* Aquarelle : bleu */
