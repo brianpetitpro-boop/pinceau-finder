@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="fr">
 <head>
@@ -39,7 +38,6 @@ button,.btn{border:0;border-radius:12px;padding:12px 14px;font:600 14px system-u
 .comment-actions{display:flex;justify-content:flex-end;margin-top:7px}
 .comment-actions button{padding:8px 12px}
 #video{width:100%;border-radius:12px;background:#111;max-height:300px;object-fit:cover}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 @media(max-width:440px){
  .grid{grid-template-columns:1fr 1fr}
  header{padding:14px 12px}
@@ -50,7 +48,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 </style>
 </head>
 <body>
-
 <header>
  <div class="header-copy">
   <h1>PINCEAU FINDER</h1>
@@ -64,7 +61,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 
 <main>
  <div id="loginArea"></div>
-
  <div id="appContent" class="hidden">
   <div class="card">
    <h2 id="formTitle">Enregistrer un pinceau</h2>
@@ -79,6 +75,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
      <input id="ligne" inputmode="numeric" placeholder="Ex. 12">
     </div>
    </div>
+
+   <label for="taille">Taille du pinceau</label>
+   <input id="taille" type="text" placeholder="Ex. 3, 12, 3/0, 5/0">
 
    <label for="famille">Numéro de série / famille de pinceaux</label>
    <input id="famille" placeholder="Ex. Série 250">
@@ -96,8 +95,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 
    <label>Type de fibres</label>
    <div class="fiber-options">
-    <label><input type="checkbox" id="fibres_naturelles"> Naturelles</label>
-    <label><input type="checkbox" id="fibres_synthetiques"> Synthétiques</label>
+    <label><input type="radio" name="type_fibres" id="fibres_naturelles" value="naturelles"> Naturelles</label>
+    <label><input type="radio" name="type_fibres" id="fibres_synthetiques" value="synthetiques"> Synthétiques</label>
    </div>
 
    <label for="code_barres">Code-barres</label>
@@ -136,7 +135,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="common.js"></script>
-
 <script>
 let editingId=null,stream=null,detector=null,scanning=false;
 const params=new URLSearchParams(location.search);
@@ -145,6 +143,7 @@ function formData(){
  return {
   colonne:$("colonne").value.trim(),
   ligne:$("ligne").value.trim(),
+  taille:$("taille").value.trim(),
   famille:$("famille").value.trim(),
   marque:$("marque").value.trim(),
   typologie:$("typologie").value,
@@ -157,7 +156,7 @@ function formData(){
 }
 
 function fillForm(r){
- for(const k of ["colonne","ligne","famille","marque","typologie","code_barres","reference_magasin","commentaire"]){
+ for(const k of ["colonne","ligne","taille","famille","marque","typologie","code_barres","reference_magasin","commentaire"]){
   $(k).value=r[k]||"";
  }
  $("fibres_naturelles").checked=!!r.fibres_naturelles;
@@ -175,10 +174,8 @@ function resetAfterAdd(){
 async function loadEdit(){
  editingId=params.get("id");
  if(!editingId)return;
-
  const {data,error}=await supabaseClient.from(TABLE).select("*").eq("id",editingId).single();
  if(error)throw error;
-
  fillForm(data);
  $("formTitle").textContent="Modifier un pinceau";
  $("saveBtn").textContent="Enregistrer les modifications";
@@ -187,9 +184,12 @@ async function loadEdit(){
 
 async function saveRecord(){
  const values=formData();
-
  if(!values.colonne||!values.ligne){
   alert("Renseigne au minimum la colonne et la ligne.");
+  return;
+ }
+ if(values.fibres_naturelles&&values.fibres_synthetiques){
+  alert("Choisis un seul type de fibres.");
   return;
  }
 
@@ -201,14 +201,10 @@ async function saveRecord(){
    values.reference_magasin?`reference_magasin.eq.${values.reference_magasin}`:null
   ].filter(Boolean).join(",");
 
-  const {data:dups,error:dupError}=await supabaseClient
-   .from(TABLE).select("id").or(conditions).limit(1);
-
+  const {data:dups,error:dupError}=await supabaseClient.from(TABLE).select("id").or(conditions).limit(1);
   if(dupError)throw dupError;
 
-  if(dups?.some(x=>x.id!==editingId)&&!confirm("Un pinceau avec ce code-barres ou cette référence existe déjà. Enregistrer quand même ?")){
-   return;
-  }
+  if(dups?.some(x=>x.id!==editingId)&&!confirm("Un pinceau avec ce code-barres ou cette référence existe déjà. Enregistrer quand même ?"))return;
  }
 
  let request;
@@ -233,7 +229,6 @@ async function saveRecord(){
 $("saveBtn").onclick=()=>saveRecord().catch(e=>alert("Enregistrement impossible : "+e.message));
 $("cancelBtn").onclick=()=>location.href="index.html";
 $("logoutBtn").onclick=signOut;
-
 $("clearComment").onclick=()=>{
  $("commentaire").value="";
  $("commentaire").focus();
@@ -242,30 +237,19 @@ $("clearComment").onclick=()=>{
 async function startScanner(){
  $("scannerCard").classList.remove("hidden");
  $("scanStatus").textContent="Demande d’autorisation à Chrome…";
-
  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){
   $("scanStatus").textContent="La caméra nécessite une adresse HTTPS et un navigateur compatible.";
   return;
  }
-
  try{
-  stream=await navigator.mediaDevices.getUserMedia({
-   video:{facingMode:{ideal:"environment"}},
-   audio:false
-  });
-
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
   $("video").srcObject=stream;
   await $("video").play();
-
   if(!("BarcodeDetector"in window)){
    $("scanStatus").textContent="Lecture automatique non disponible sur ce navigateur.";
    return;
   }
-
-  detector=new BarcodeDetector({
-   formats:["ean_13","ean_8","upc_a","upc_e","code_128","code_39","itf","codabar"]
-  });
-
+  detector=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128","code_39","itf","codabar"]});
   $("scanStatus").textContent="Place le code devant l’objectif.";
   scanLoop();
  }catch(e){
@@ -277,7 +261,6 @@ async function startScanner(){
 async function scanLoop(){
  if(!stream||scanning)return;
  scanning=true;
-
  try{
   while(stream){
    const v=$("video");
@@ -298,15 +281,11 @@ async function scanLoop(){
 }
 
 function stopScanner(hide=true){
- if(stream){
-  stream.getTracks().forEach(t=>t.stop());
-  stream=null;
- }
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
  $("video").srcObject=null;
  if(hide)$("scannerCard").classList.add("hidden");
  scanning=false;
 }
-
 $("openScanner").onclick=startScanner;
 $("closeScanner").onclick=()=>stopScanner();
 
@@ -315,7 +294,6 @@ $("closeScanner").onclick=()=>stopScanner();
   $("loginArea").innerHTML='<div class="card"><strong>Configuration nécessaire</strong></div>';
   return;
  }
-
  await setupAuth(async()=>{
   $("headerActions").classList.remove("hidden");
   await loadEdit();
