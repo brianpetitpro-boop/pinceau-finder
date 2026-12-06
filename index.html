@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -14,13 +15,12 @@ header{background:#54202b;color:#fff;padding:16px 18px;position:sticky;top:0;z-i
 header h1{font-size:23px;margin:0}
 header p{margin:4px 0 0;color:#f0dfe2;font-size:13px}
 .header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.header-actions button,.header-actions a{white-space:nowrap}
 .header-actions .secondary{background:#f4e9ec;color:#54202b}
 main{max-width:760px;margin:auto;padding:16px 14px 40px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #2b10160a}
 h2{font-size:18px;margin:0 0 14px}
 label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
-input,select{width:100%;padding:13px;border:1px solid #d9cbd0;border-radius:10px;background:white;color:var(--ink);font:16px system-ui;min-width:0}
+input{width:100%;padding:13px;border:1px solid #d9cbd0;border-radius:10px;background:white;color:var(--ink);font:16px system-ui;min-width:0}
 button,.btn{border:0;border-radius:12px;padding:12px 14px;font:600 14px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .primary{background:var(--accent);color:white}
 .secondary{background:#f4e9ec;color:var(--ink)}
@@ -29,7 +29,6 @@ button,.btn{border:0;border-radius:12px;padding:12px 14px;font:600 14px system-u
 .actions>*{flex:1}
 .small{font-size:12px;color:var(--muted);line-height:1.5}
 .hidden{display:none!important}
-.error{color:var(--danger)}
 .result{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:#fff}
 .itemtop{display:flex;justify-content:space-between;gap:8px;align-items:start}
 .itemtop strong{font-size:16px}
@@ -38,19 +37,15 @@ button,.btn{border:0;border-radius:12px;padding:12px 14px;font:600 14px system-u
 .loc div{flex:1;background:#f8edef;border-radius:10px;padding:10px}
 .loc strong{display:block;font-size:26px;color:var(--accent)}
 .pill{display:inline-block;background:#f8edef;color:#7b2939;padding:4px 8px;border-radius:30px;font-size:12px;font-weight:700}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #video{width:100%;border-radius:12px;background:#111;max-height:300px;object-fit:cover}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 @media(max-width:440px){
-.grid{grid-template-columns:1fr 1fr}
-header{padding:14px 12px}
-header h1{font-size:19px}
-.header-actions button{padding:10px;font-size:12px}
+ header{padding:14px 12px}
+ header h1{font-size:19px}
+ .header-actions button{padding:10px;font-size:12px}
 }
 </style>
 </head>
 <body>
-
 <header>
  <div class="header-copy">
   <h1>PINCEAU FINDER</h1>
@@ -63,16 +58,11 @@ header h1{font-size:19px}
 
 <main>
  <div id="loginArea"></div>
-
  <div id="appContent" class="hidden">
   <div class="card">
-   <div class="itemtop">
-    <h2>Retrouver un pinceau</h2>
-   </div>
-
-   <label for="query">Code-barres, référence, marque, famille</label>
+   <h2>Retrouver un pinceau</h2>
+   <label for="query">Code-barres, référence, marque, famille, taille</label>
    <input id="query" placeholder="Saisir une recherche ou scanner un code-barres">
-
    <div class="actions">
     <button class="primary" id="searchBtn">Rechercher</button>
     <button class="secondary" id="scanBtn">▣ Scanner</button>
@@ -84,6 +74,7 @@ header h1{font-size:19px}
    <h2>Gestion du rayon</h2>
    <div class="actions">
     <a class="btn primary" href="ajouter.html">＋ Ajouter un pinceau</a>
+    <a class="btn secondary" href="inventaire.html">📁 Inventaire</a>
    </div>
   </div>
  </div>
@@ -91,66 +82,53 @@ header h1{font-size:19px}
  <div class="card hidden" id="scannerCard">
   <h2>Scanner un code-barres</h2>
   <video id="video" playsinline muted></video>
-  <p class="small" id="scanStatus">Autorise l'accès à la caméra si le navigateur le demande.</p>
+  <p class="small" id="scanStatus"></p>
   <div class="actions">
    <button class="danger" id="closeScanner">Fermer le scanner</button>
   </div>
  </div>
 </main>
 
-<footer>Pinceau Finder · Base de données en ligne</footer>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="common.js"></script>
-
 <script>
-let records=[], stream=null, detector=null, scanning=false;
-
+let records=[],stream=null,detector=null,scanning=false;
 
 function card(r){
- const fibres=[
-  r.fibres_naturelles?"Naturelles":null,
-  r.fibres_synthetiques?"Synthétiques":null
- ].filter(Boolean).join(" / ");
-
+ const fibres=r.fibres_naturelles?"Naturelles":r.fibres_synthetiques?"Synthétiques":"Non renseignées";
  return `<div class="result">
- <div class="itemtop">
- <strong>${esc(r.marque||'Marque non renseignée')} · ${esc(r.famille||'Famille non renseignée')}</strong>
- <span class="pill">${esc(r.typologie||'—')}</span>
- </div>
- <div class="loc">
- <div><span class="small">COLONNE</span><strong>${esc(r.colonne||'—')}</strong></div>
- <div><span class="small">LIGNE</span><strong>${esc(r.ligne||'—')}</strong></div>
- </div>
- <div class="itemmeta">
- Code-barres : ${esc(r.code_barres||'—')}<br>
- Référence magasin : ${esc(r.reference_magasin||'—')}<br>
- Fibres : ${esc(fibres||'Non renseignées')}
- </div>
- ${r.commentaire?`<div class="itemmeta"><strong>Commentaire :</strong> ${esc(r.commentaire)}</div>`:''}
- <div class="actions">
- <a class="btn secondary" href="ajouter.html?id=${encodeURIComponent(r.id)}">Modifier</a>
- <button class="danger" data-delete="${esc(r.id)}">Supprimer</button>
- </div>
+  <div class="itemtop">
+   <strong>${esc(r.marque||'Marque non renseignée')} · ${esc(r.famille||'Famille non renseignée')}</strong>
+   <span class="pill">${esc(r.typologie||'—')}</span>
+  </div>
+  <div class="loc">
+   <div><span class="small">COLONNE</span><strong>${esc(r.colonne||'—')}</strong></div>
+   <div><span class="small">LIGNE</span><strong>${esc(r.ligne||'—')}</strong></div>
+  </div>
+  <div class="itemmeta">
+   Taille : ${esc(r.taille||'Non renseignée')}<br>
+   Fibres : ${esc(fibres)}<br>
+   Code-barres : ${esc(r.code_barres||'—')}<br>
+   Référence magasin : ${esc(r.reference_magasin||'—')}
+  </div>
+  ${r.commentaire?`<div class="itemmeta"><strong>Commentaire :</strong> ${esc(r.commentaire)}</div>`:''}
+  <div class="actions">
+   <a class="btn secondary" href="ajouter.html?id=${encodeURIComponent(r.id)}">Modifier</a>
+   <button class="danger" data-delete="${esc(r.id)}">Supprimer</button>
+  </div>
  </div>`;
 }
-
 
 function renderSearch(){
  const q=$("query").value.trim().toLocaleLowerCase("fr");
  const out=records.filter(r=>!q||[
- r.code_barres,r.reference_magasin,r.marque,r.famille,
- r.typologie,r.ligne,r.colonne
+  r.code_barres,r.reference_magasin,r.marque,r.famille,
+  r.typologie,r.ligne,r.colonne,r.taille,r.commentaire
  ].some(v=>String(v||"").toLocaleLowerCase("fr").includes(q)));
 
- $("searchResults").innerHTML=out.length
- ?out.map(card).join("")
- :'<p class="small">Aucun résultat.</p>';
-
- document.querySelectorAll("[data-delete]").forEach(b=>{
-  b.onclick=()=>deleteRecord(b.dataset.delete);
- });
+ $("searchResults").innerHTML=out.length?out.map(card).join(""):'<p class="small">Aucun résultat.</p>';
+ document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteRecord(b.dataset.delete));
 }
 
 async function refresh(){
@@ -166,37 +144,25 @@ async function deleteRecord(id){
 }
 
 $("searchBtn").onclick=renderSearch;
-$("query").addEventListener("keydown",e=>{
- if(e.key==="Enter")renderSearch();
-});
+$("query").addEventListener("keydown",e=>{if(e.key==="Enter")renderSearch();});
 $("logoutBtn").onclick=signOut;
 
 async function startScanner(){
  $("scannerCard").classList.remove("hidden");
  $("scanStatus").textContent="Demande d’autorisation à Chrome…";
-
  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){
   $("scanStatus").textContent="La caméra nécessite une adresse HTTPS et un navigateur compatible.";
   return;
  }
-
  try{
-  stream=await navigator.mediaDevices.getUserMedia({
-   video:{facingMode:{ideal:"environment"}},
-   audio:false
-  });
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
   $("video").srcObject=stream;
   await $("video").play();
-
   if(!("BarcodeDetector"in window)){
    $("scanStatus").textContent="Caméra activée, mais lecture automatique non disponible sur ce navigateur.";
    return;
   }
-
-  detector=new BarcodeDetector({
-   formats:["ean_13","ean_8","upc_a","upc_e","code_128","code_39","itf","codabar"]
-  });
-
+  detector=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128","code_39","itf","codabar"]});
   $("scanStatus").textContent="Caméra activée. Place le code devant l’objectif.";
   scanLoop();
  }catch(e){
@@ -208,7 +174,6 @@ async function startScanner(){
 async function scanLoop(){
  if(!stream||scanning)return;
  scanning=true;
-
  try{
   while(stream){
    const v=$("video");
@@ -231,24 +196,19 @@ async function scanLoop(){
 }
 
 function stopScanner(hide=true){
- if(stream){
-  stream.getTracks().forEach(t=>t.stop());
-  stream=null;
- }
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
  $("video").srcObject=null;
  if(hide)$("scannerCard").classList.add("hidden");
  scanning=false;
 }
-
 $("scanBtn").onclick=startScanner;
 $("closeScanner").onclick=()=>stopScanner();
 
 (async()=>{
  if(!window.PINCEAU_SUPABASE_URL||window.PINCEAU_SUPABASE_URL.includes("VOTRE-PROJET")){
-  $("loginArea").innerHTML='<div class="card"><strong>Configuration nécessaire</strong><p class="small">Complète d’abord config.js avec l’URL et la clé publique de ton projet Supabase.</p></div>';
+  $("loginArea").innerHTML='<div class="card"><strong>Configuration nécessaire</strong></div>';
   return;
  }
-
  await setupAuth(async()=>{
   $("headerActions").classList.remove("hidden");
   await refresh();
