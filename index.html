@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#172b25"><title>Pinceau Finder — Recherche</title>
+<meta name="theme-color" content="#172b25"><title>Mais où est ce pinceau ?/title>
 <style>
-:root{--bg:#f4f6f2;--card:#fff;--ink:#172b25;--muted:#66736c;--accent:#246b50;--line:#dce4dd;--danger:#a73535}
+:root{--bg:#FAE1E1;--card:#FAF0F0;--ink:#750909;--muted:#66736c;--accent:#246b50;--line:#dce4dd;--danger:#a73535}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
 header{background:#172b25;color:#fff;padding:20px 18px;position:sticky;top:0;z-index:5}
 header h1{font-size:23px;margin:0}header p{margin:4px 0 0;color:#d4e0d8;font-size:13px}
@@ -22,16 +22,17 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 @media(max-width:440px){.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head><body>
-<header><h1>PINCEAU FINDER</h1><p>Recherche et localisation du rayon</p></header>
+<header><h1>MAIS OU EST CE PINCEAU ?</h1><p>Trouve moi ce merveilleux pinceau !</p></header>
+<button class="secondary" id="logoutBtn">Déconnexion</button>
 <main>
  <div id="loginArea"></div>
  <div id="appContent" class="hidden">
   <div class="card">
-   <div class="itemtop"><h2>Retrouver un pinceau</h2><button class="secondary" id="logoutBtn">Déconnexion</button></div>
+   <div class="itemtop"><h2>Retrouver un pinceau</h2></div>
    <p class="small" id="userEmail"></p>
    <label for="query">Code-barres, référence, marque, famille, colonne ou ligne</label>
    <input id="query" placeholder="Saisir une recherche ou scanner un code-barres">
-   <div class="actions"><button class="primary" id="searchBtn">Rechercher</button><button class="secondary" id="scanBtn">▣ Scanner</button></div>
+   <div class="actions"><button class="primary" id="searchBtn">Rechercher</button><button class="secondary" id="scanBtn">▣ Scanneur video</button></div>
    <div id="searchResults"></div>
   </div>
   <div class="card"><h2>Gestion du rayon</h2><p class="small">Les fiches sont stockées dans la base de données en ligne et synchronisées entre tes appareils.</p>
@@ -39,7 +40,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
   </div>
  </div>
  <div class="card hidden" id="scannerCard"><h2>Scanner un code-barres</h2><video id="video" playsinline muted></video><p class="small" id="scanStatus">Autorise l'accès à la caméra si le navigateur le demande.</p><div class="actions"><button class="danger" id="closeScanner">Fermer le scanner</button></div></div>
-</main><footer>Pinceau Finder · Base de données en ligne</footer>
+</main><footer> Version : changement de couleur · Base de données en ligne</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script><script src="common.js"></script>
 <script>
