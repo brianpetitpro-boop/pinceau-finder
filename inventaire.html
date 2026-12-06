@@ -52,6 +52,17 @@
 <script>
 let records=[];
 
+function typologieClass(typologie){
+ const t=String(typologie||"").toLocaleLowerCase("fr");
+
+ if(t.includes("aquarelle")) return "typologie-aquarelle";
+ if(t.includes("huile")) return "typologie-huile";
+ if(t.includes("scolaire")) return "typologie-scolaire";
+ if(t.includes("multi")) return "typologie-multi";
+
+ return "";
+}
+
 function card(r){
  const fibres=r.fibres_naturelles
   ?"Naturelles"
@@ -59,7 +70,7 @@ function card(r){
    ?"Synthétiques"
    :"Non renseignées";
 
- return `<div class="result">
+ return `<div class="result ${typologieClass(r.typologie)}">
   <div class="itemtop">
    <strong>${esc(r.marque||'Marque non renseignée')} · ${esc(r.famille||'Famille non renseignée')}</strong>
    <span class="pill">${esc(r.typologie||'—')}</span>
