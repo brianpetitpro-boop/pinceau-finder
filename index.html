@@ -245,6 +245,30 @@ $("closeScanner").onclick=()=>stopScanner();
   await refresh();
  });
 })().catch(e=>alert("Erreur de connexion à la base : "+e.message));
+
+$("partyBtn").onclick = () => {
+  const emojis = ["✨", "🌈", "⭐", "💖", "🎉", "💥", "🦄", "🌸", "💎", "🍭", "🎊", "🪩"];
+
+  // 180 particules. Oui, CENT QUATRE-VINGT.
+  for (let i = 0; i < 180; i++) {
+    const p = document.createElement("span");
+    p.className = "party-particle";
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 150 + Math.random() * Math.max(window.innerWidth, window.innerHeight) * 0.8;
+
+    p.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+    p.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
+    p.style.setProperty("--rotation", `${Math.random() * 1440 - 720}deg`);
+    p.style.setProperty("--size", `${18 + Math.random() * 30}px`);
+    p.style.setProperty("--duration", `${1.2 + Math.random() * 1.8}s`);
+
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 3200);
+  }
+};
+ 
 </script>
 </body>
 </html>
