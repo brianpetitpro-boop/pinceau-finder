@@ -6,44 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#54202b">
 <title>Pinceau Finder — Recherche</title>
-<style>
-:root{--bg:#f6f4f4;--card:#fff;--ink:#292326;--muted:#746a6d;--accent:#8f2638;--line:#e6dadd;--danger:#a12d3d}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:#54202b;color:#fff;padding:16px 18px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.header-copy{min-width:0}
-header h1{font-size:23px;margin:0}
-header p{margin:4px 0 0;color:#f0dfe2;font-size:13px}
-.header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.header-actions .secondary{background:#f4e9ec;color:#54202b}
-main{max-width:760px;margin:auto;padding:16px 14px 40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #2b10160a}
-h2{font-size:18px;margin:0 0 14px}
-label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
-input{width:100%;padding:13px;border:1px solid #d9cbd0;border-radius:10px;background:white;color:var(--ink);font:16px system-ui;min-width:0}
-button,.btn{border:0;border-radius:12px;padding:12px 14px;font:600 14px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.primary{background:var(--accent);color:white}
-.secondary{background:#f4e9ec;color:var(--ink)}
-.danger{background:#f8e9ec;color:var(--danger)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.actions>*{flex:1}
-.small{font-size:12px;color:var(--muted);line-height:1.5}
-.hidden{display:none!important}
-.result{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:#fff}
-.itemtop{display:flex;justify-content:space-between;gap:8px;align-items:start}
-.itemtop strong{font-size:16px}
-.itemmeta{font-size:13px;color:var(--muted);margin-top:5px}
-.loc{display:flex;gap:10px;margin:8px 0}
-.loc div{flex:1;background:#f8edef;border-radius:10px;padding:10px}
-.loc strong{display:block;font-size:26px;color:var(--accent)}
-.pill{display:inline-block;background:#f8edef;color:#7b2939;padding:4px 8px;border-radius:30px;font-size:12px;font-weight:700}
-#video{width:100%;border-radius:12px;background:#111;max-height:300px;object-fit:cover}
-@media(max-width:440px){
- header{padding:14px 12px}
- header h1{font-size:19px}
- .header-actions button{padding:10px;font-size:12px}
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
@@ -95,9 +58,20 @@ button,.btn{border:0;border-radius:12px;padding:12px 14px;font:600 14px system-u
 <script>
 let records=[],stream=null,detector=null,scanning=false;
 
+function typologieClass(typologie){
+ const t=String(typologie||"").toLocaleLowerCase("fr");
+
+ if(t.includes("aquarelle")) return "typologie-aquarelle";
+ if(t.includes("huile")) return "typologie-huile";
+ if(t.includes("scolaire")) return "typologie-scolaire";
+ if(t.includes("multi")) return "typologie-multi";
+
+ return "";
+}
+ 
 function card(r){
  const fibres=r.fibres_naturelles?"Naturelles":r.fibres_synthetiques?"Synthétiques":"Non renseignées";
- return `<div class="result">
+return `<div class="result ${typologieClass(r.typologie)}">
   <div class="itemtop">
    <strong>${esc(r.marque||'Marque non renseignée')} · ${esc(r.famille||'Famille non renseignée')}</strong>
    <span class="pill">${esc(r.typologie||'—')}</span>
