@@ -1,78 +1,58 @@
 <!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#172b25"><title>Pinceau Finder — Recherche</title>
 <style>
 :root{--bg:#f4f6f2;--card:#fff;--ink:#172b25;--muted:#66736c;--accent:#246b50;--line:#dce4dd;--danger:#a73535}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:#172b25;color:#fff;padding:20px 18px;position:sticky;top:0;z-index:5}header h1{font-size:23px;margin:0}header p{margin:4px 0 0;color:#d4e0d8;font-size:13px}
+header{background:#172b25;color:#fff;padding:20px 18px;position:sticky;top:0;z-index:5}
+header h1{font-size:23px;margin:0}header p{margin:4px 0 0;color:#d4e0d8;font-size:13px}
 main{max-width:760px;margin:auto;padding:16px 14px 40px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #13281b0a}
 h2{font-size:18px;margin:0 0 14px}label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
-input{width:100%;padding:13px;border:1px solid #cbd6ce;border-radius:10px;background:white;color:var(--ink);font:16px system-ui;min-width:0}
+input,select{width:100%;padding:13px;border:1px solid #cbd6ce;border-radius:10px;background:white;color:var(--ink);font:16px system-ui;min-width:0}
 button,.btn{border:0;border-radius:12px;padding:12px 14px;font:600 14px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .primary{background:var(--accent);color:white}.secondary{background:#e8eee9;color:var(--ink)}.danger{background:#f8e8e8;color:var(--danger)}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions>*{flex:1}
-.small{font-size:12px;color:var(--muted);line-height:1.5}.result{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:#fff}
+.small{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}.error{color:var(--danger)}
+.result{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:#fff}
 .itemtop{display:flex;justify-content:space-between;gap:8px;align-items:start}.itemtop strong{font-size:16px}.itemmeta{font-size:13px;color:var(--muted);margin-top:5px}
 .loc{display:flex;gap:10px;margin:8px 0}.loc div{flex:1;background:#edf4ef;border-radius:10px;padding:10px}.loc strong{display:block;font-size:26px;color:var(--accent)}
 .pill{display:inline-block;background:#e8f1eb;color:#24563f;padding:4px 8px;border-radius:30px;font-size:12px;font-weight:700}
-#video{width:100%;border-radius:12px;background:#111;max-height:300px;object-fit:cover}.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}#video{width:100%;border-radius:12px;background:#111;max-height:300px;object-fit:cover}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:440px){.grid{grid-template-columns:1fr 1fr}}
 </style>
-</head>
-<body>
+</head><body>
 <header><h1>PINCEAU FINDER</h1><p>Recherche et localisation du rayon</p></header>
 <main>
-<div class="card">
- <h2>Retrouver un pinceau</h2>
- <label for="query">Code-barres, référence, marque, famille, colonne ou ligne</label>
- <input id="query" placeholder="Saisir une recherche ou scanner un code-barres">
- <div class="actions"><button class="primary" id="searchBtn">Rechercher</button><button class="secondary" id="scanBtn">▣ Scanner</button></div>
- <div id="searchResults"></div>
-</div>
-<div class="card">
- <h2>Fichier Excel</h2>
- <p class="small" id="fileStatus">Aucun classeur sélectionné. Sélectionne le fichier pinceaux.xlsx pour consulter les données.</p>
- <div class="actions"><button class="primary" id="openWorkbook">Ouvrir / sélectionner Excel</button><a class="btn secondary" href="ajouter.html">＋ Ajouter un pinceau</a></div>
- <p class="small">Les deux pages utilisent le même classeur Excel. Sur Chrome/Edge compatible, le navigateur peut enregistrer directement dans le fichier choisi. Sinon, il faudra télécharger le classeur modifié puis remplacer l'ancien fichier.</p>
-</div>
-<div class="card hidden" id="scannerCard">
- <h2>Scanner un code-barres</h2><video id="video" playsinline muted></video><div class="small" id="scanStatus">Autorise l'accès à la caméra si le navigateur le demande.</div>
- <div class="actions"><button class="danger" id="closeScanner">Fermer le scanner</button></div>
-</div>
-</main><footer>Pinceau Finder · Recherche</footer>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+ <div id="loginArea"></div>
+ <div id="appContent" class="hidden">
+  <div class="card">
+   <div class="itemtop"><h2>Retrouver un pinceau</h2><button class="secondary" id="logoutBtn">Déconnexion</button></div>
+   <p class="small" id="userEmail"></p>
+   <label for="query">Code-barres, référence, marque, famille, colonne ou ligne</label>
+   <input id="query" placeholder="Saisir une recherche ou scanner un code-barres">
+   <div class="actions"><button class="primary" id="searchBtn">Rechercher</button><button class="secondary" id="scanBtn">▣ Scanner</button></div>
+   <div id="searchResults"></div>
+  </div>
+  <div class="card"><h2>Gestion du rayon</h2><p class="small">Les fiches sont stockées dans la base de données en ligne et synchronisées entre tes appareils.</p>
+   <div class="actions"><a class="btn primary" href="ajouter.html">＋ Ajouter un pinceau</a></div>
+  </div>
+ </div>
+ <div class="card hidden" id="scannerCard"><h2>Scanner un code-barres</h2><video id="video" playsinline muted></video><p class="small" id="scanStatus">Autorise l'accès à la caméra si le navigateur le demande.</p><div class="actions"><button class="danger" id="closeScanner">Fermer le scanner</button></div></div>
+</main><footer>Pinceau Finder · Base de données en ligne</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="common.js"></script>
 <script>
-const DB='PinceauFinderDB', STORE='handles', HANDLE_KEY='workbook';
-let records=[], handle=null, stream=null, detector=null, scanning=false;
-const $=id=>document.getElementById(id);
-function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-async function saveHandle(h){const db=await openDB();return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(h,HANDLE_KEY);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
-async function getHandle(){try{const db=await openDB();return await new Promise((res,rej)=>{const r=db.transaction(STORE).objectStore(STORE).get(HANDLE_KEY);r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error)})}catch(e){return null}}
-async function permission(h,write=false){if(!h)return false;const opts={mode:write?'readwrite':'read'};if(await h.queryPermission(opts)==='granted')return true;return await h.requestPermission(opts)==='granted'}
-function normalise(rows){return rows.map((r,i)=>({id:String(r.ID||('ligne-'+i)),column:String(r.Colonne??''),line:String(r.Ligne??''),family:String(r['Famille / série']??''),brand:String(r.Marque??''),type:String(r.Typologie??''),barcode:String(r['Code-barres']??''),reference:String(r['Référence magasin']??'')})).filter(r=>r.column||r.line||r.barcode||r.reference||r.brand||r.family)}
-async function readWorkbook(){if(!handle){$('fileStatus').textContent='Sélectionne le fichier Excel pour commencer.';return}
- try{if(!await permission(handle,false)){ $('fileStatus').textContent='Autorisation de lecture non accordée. Clique sur Ouvrir / sélectionner Excel.';return}
- const file=await handle.getFile(), wb=XLSX.read(await file.arrayBuffer(),{type:'array'}), ws=wb.Sheets['Pinceaux']||wb.Sheets[wb.SheetNames[0]];
- records=normalise(XLSX.utils.sheet_to_json(ws,{defval:''}));$('fileStatus').textContent=`Classeur : ${file.name} · ${records.length} pinceau(x) chargé(s).`;search();
- }catch(e){$('fileStatus').textContent='Lecture impossible : '+e.message}}
-async function chooseWorkbook(){try{if(!window.showOpenFilePicker){$('fileStatus').textContent='Sélection de fichier avancée non disponible ici. Ouvre la page sur Chrome/Edge récent ou utilise un navigateur compatible.';return}
- const [h]=await showOpenFilePicker({multiple:false,types:[{description:'Classeur Excel',accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx']}}]});handle=h;await saveHandle(h);await readWorkbook()
- }catch(e){if(e.name!=='AbortError')$('fileStatus').textContent='Impossible de sélectionner le fichier : '+e.message}}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function card(r){return `<div class="result"><div class="itemtop"><strong>${esc(r.brand||'Marque non renseignée')} · ${esc(r.family||'Famille non renseignée')}</strong><span class="pill">${esc(r.type||'Typologie non renseignée')}</span></div><div class="loc"><div><span class="small">COLONNE</span><strong>${esc(r.column||'—')}</strong></div><div><span class="small">LIGNE</span><strong>${esc(r.line||'—')}</strong></div></div><div class="itemmeta">Code-barres : ${esc(r.barcode||'—')}<br>Référence magasin : ${esc(r.reference||'—')}</div></div>`}
-function search(){const q=$('query').value.trim().toLocaleLowerCase('fr');const out=records.filter(r=>!q||[r.barcode,r.reference,r.brand,r.family,r.type,r.line,r.column].some(x=>(x||'').toLocaleLowerCase('fr').includes(q)));$('searchResults').innerHTML=out.length?out.map(card).join(''):'<p class="small">Aucun résultat. Vérifie la recherche ou ajoute une fiche.</p>'}
-$('searchBtn').onclick=search;$('query').addEventListener('keydown',e=>{if(e.key==='Enter')search()});$('openWorkbook').onclick=chooseWorkbook;
-async function startScanner(){const box=$('scannerCard'),status=$('scanStatus');box.classList.remove('hidden');status.textContent='Demande d’autorisation à Chrome…';
- if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){status.textContent='La caméra nécessite une adresse HTTPS (comme GitHub Pages) et un navigateur autorisant son accès.';return}
- try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('video').srcObject=stream;await $('video').play();
- if(!('BarcodeDetector'in window)){status.textContent='Caméra activée, mais lecteur de codes-barres automatique indisponible sur ce navigateur. Saisis le code manuellement.';return}
- detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','codabar']});status.textContent='Caméra activée. Place le code devant l’objectif.';scanLoop()
- }catch(e){status.textContent=e.name==='NotAllowedError'?'Autorisation refusée : autorise la caméra dans les réglages du site.':'Impossible d’ouvrir la caméra : '+e.message;stopScanner(false)}}
-async function scanLoop(){if(!stream||scanning)return;scanning=true;try{while(stream){const v=$('video');if(v.readyState>=2){const codes=await detector.detect(v);if(codes.length){$('query').value=codes[0].rawValue;search();$('scanStatus').textContent='Code lu : '+codes[0].rawValue;stopScanner();break}}await new Promise(r=>setTimeout(r,180))}}catch(e){$('scanStatus').textContent='Lecture impossible. Essaie de mieux éclairer le code.'}scanning=false}
-function stopScanner(hide=true){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('video').srcObject=null;if(hide)$('scannerCard').classList.add('hidden');scanning=false}
-$('scanBtn').onclick=startScanner;$('closeScanner').onclick=()=>stopScanner();
-(async()=>{handle=await getHandle();if(handle){$('fileStatus').textContent='Classeur précédemment sélectionné : '+handle.name+'. Vérification de l’accès…';await readWorkbook()}else search()})();
-</script>
-</body></html>
+let records=[], stream=null, detector=null, scanning=false;
+function card(r){return `<div class="result"><div class="itemtop"><strong>${esc(r.marque||'Marque non renseignée')} · ${esc(r.famille||'Famille non renseignée')}</strong><span class="pill">${esc(r.typologie||'—')}</span></div><div class="loc"><div><span class="small">COLONNE</span><strong>${esc(r.colonne||'—')}</strong></div><div><span class="small">LIGNE</span><strong>${esc(r.ligne||'—')}</strong></div></div><div class="itemmeta">Code-barres : ${esc(r.code_barres||'—')}<br>Référence magasin : ${esc(r.reference_magasin||'—')}</div><div class="actions"><a class="btn secondary" href="ajouter.html?id=${encodeURIComponent(r.id)}">Modifier</a><button class="danger" data-delete="${esc(r.id)}">Supprimer</button></div></div>`}
+function renderSearch(){const q=$("query").value.trim().toLocaleLowerCase("fr");const out=records.filter(r=>!q||[r.code_barres,r.reference_magasin,r.marque,r.famille,r.typologie,r.ligne,r.colonne].some(v=>String(v||"").toLocaleLowerCase("fr").includes(q)));$("searchResults").innerHTML=out.length?out.map(card).join(""):'<p class="small">Aucun résultat.</p>';document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteRecord(b.dataset.delete))}
+async function refresh(){records=await loadUserPinceaux();renderSearch()}
+async function deleteRecord(id){if(!confirm("Supprimer définitivement cette fiche ?"))return;const {error}=await supabaseClient.from(TABLE).delete().eq("id",id);if(error)alert("Suppression impossible : "+error.message);else await refresh()}
+$("searchBtn").onclick=renderSearch;$("query").addEventListener("keydown",e=>{if(e.key==="Enter")renderSearch()});
+$("logoutBtn").onclick=signOut;
+async function startScanner(){$("scannerCard").classList.remove("hidden");$("scanStatus").textContent="Demande d’autorisation à Chrome…";if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){$("scanStatus").textContent="La caméra nécessite une adresse HTTPS et un navigateur compatible.";return}try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});$("video").srcObject=stream;await $("video").play();if(!("BarcodeDetector"in window)){$("scanStatus").textContent="Caméra activée, mais lecture automatique non disponible sur ce navigateur.";return}detector=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128","code_39","itf","codabar"]});$("scanStatus").textContent="Caméra activée. Place le code devant l’objectif.";scanLoop()}catch(e){$("scanStatus").textContent="Impossible d’ouvrir la caméra : "+e.message;stopScanner(false)}}
+async function scanLoop(){if(!stream||scanning)return;scanning=true;try{while(stream){const v=$("video");if(v.readyState>=2){const codes=await detector.detect(v);if(codes.length){$("query").value=codes[0].rawValue;renderSearch();$("scanStatus").textContent="Code lu : "+codes[0].rawValue;stopScanner();break}}await new Promise(r=>setTimeout(r,180))}}catch(e){$("scanStatus").textContent="Lecture impossible. Essaie de mieux éclairer le code."}scanning=false}
+function stopScanner(hide=true){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("video").srcObject=null;if(hide)$("scannerCard").classList.add("hidden");scanning=false}
+$("scanBtn").onclick=startScanner;$("closeScanner").onclick=()=>stopScanner();
+(async()=>{if(!window.PINCEAU_SUPABASE_URL||window.PINCEAU_SUPABASE_URL.includes("VOTRE-PROJET")){$("loginArea").innerHTML='<div class="card"><strong>Configuration nécessaire</strong><p class="small">Complète d’abord config.js avec l’URL et la clé publique de ton projet Supabase.</p></div>';return}await setupAuth(async()=>{await refresh()})})().catch(e=>alert("Erreur de connexion à la base : "+e.message));
+</script></body></html>
