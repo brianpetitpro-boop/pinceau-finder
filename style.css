@@ -471,6 +471,35 @@ button:active,
     padding: 8px;
   }
 
+
+
+/* CORRECTION FINALE : couleurs uniquement dans les cases Colonne et Ligne */
+
+/* Les fiches restent toujours grises */
+.result {
+  background-color: #f1f1f1 !important;
+}
+
+/* Aquarelle : bleu */
+.result.typologie-aquarelle .loc > div {
+  background-color: #d9ecff !important;
+}
+
+/* Huile / Acrylique : rouge */
+.result.typologie-huile .loc > div {
+  background-color: #ffdddd !important;
+}
+
+/* Scolaire : jaune */
+.result.typologie-scolaire .loc > div {
+  background-color: #fff2b8 !important;
+}
+
+/* Multi-technique : vert */
+.result.typologie-multi .loc > div {
+  background-color: #d9f3df !important;
+}
+
   .loc strong {
     font-size: 23px;
   }
