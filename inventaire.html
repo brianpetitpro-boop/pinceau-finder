@@ -1,0 +1,149 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#54202b">
+<title>Pinceau Finder — Inventaire</title>
+<style>
+:root{--bg:#f6f4f4;--card:#fff;--ink:#292326;--muted:#746a6d;--accent:#8f2638;--line:#e6dadd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#54202b;color:white;padding:16px 18px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header h1{font-size:22px;margin:0}
+header p{margin:4px 0 0;color:#f0dfe2;font-size:13px}
+.header-actions{display:flex;gap:8px;align-items:center}
+main{max-width:850px;margin:auto;padding:16px 14px 40px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+h2{font-size:18px;margin:0 0 12px}
+button,.btn{border:0;border-radius:12px;padding:11px 14px;font:600 14px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.secondary{background:#f4e9ec;color:#54202b}
+.primary{background:var(--accent);color:white}
+input{width:100%;padding:12px;border:1px solid #d9cbd0;border-radius:10px;font:16px system-ui}
+.small{font-size:12px;color:var(--muted)}
+.hidden{display:none!important}
+.column-title{background:#54202b;color:white;padding:11px 13px;border-radius:10px;margin:18px 0 8px;font-weight:700}
+.line-title{font-weight:700;color:var(--accent);margin:12px 0 6px;padding-left:4px}
+.brush{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:10px;border-bottom:1px solid var(--line);align-items:center}
+.brush-size{font-size:18px;font-weight:750;color:var(--accent)}
+.brush-info{font-size:13px}
+.brush-info strong{display:block;font-size:14px}
+.brush-info span{color:var(--muted)}
+.count{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:440px){header{padding:14px 12px}header h1{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1>INVENTAIRE DES PINCEAUX</h1>
+  <p>Classement par colonne, ligne et taille</p>
+ </div>
+ <div class="header-actions hidden" id="headerActions">
+  <a class="btn secondary" href="index.html">Retour</a>
+  <button class="secondary" id="logoutBtn">Déconnexion</button>
+ </div>
+</header>
+
+<main>
+ <div id="loginArea"></div>
+ <div id="appContent" class="hidden">
+  <div class="card">
+   <h2>Inventaire complet</h2>
+   <input id="filter" type="search" placeholder="Filtrer par colonne, ligne, taille, marque...">
+   <p class="count" id="count"></p>
+  </div>
+  <div class="card" id="inventory"></div>
+ </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+let records=[];
+const collator=new Intl.Collator("fr",{numeric:true,sensitivity:"base"});
+
+function compareValues(a,b){
+ return collator.compare(String(a??""),String(b??""));
+}
+
+function renderInventory(){
+ const q=$("filter").value.trim().toLocaleLowerCase("fr");
+
+ const filtered=records.filter(r=>[
+  r.colonne,r.ligne,r.taille,r.marque,r.famille,
+  r.typologie,r.code_barres,r.reference_magasin,r.commentaire
+ ].some(v=>String(v??"").toLocaleLowerCase("fr").includes(q)));
+
+ filtered.sort((a,b)=>
+  compareValues(a.colonne,b.colonne)||
+  compareValues(a.ligne,b.ligne)||
+  compareValues(a.taille,b.taille)||
+  compareValues(a.marque,b.marque)
+ );
+
+ $("count").textContent=filtered.length+" pinceau(x) affiché(s) sur "+records.length;
+
+ if(!filtered.length){
+  $("inventory").innerHTML='<p class="small">Aucun pinceau trouvé.</p>';
+  return;
+ }
+
+ let html="";
+ let currentColumn=null;
+ let currentLine=null;
+
+ for(const r of filtered){
+  const column=String(r.colonne||"Non renseignée");
+  const line=String(r.ligne||"Non renseignée");
+
+  if(column!==currentColumn){
+   currentColumn=column;
+   currentLine=null;
+   html+=`<div class="column-title">📁 Colonne ${esc(column)}</div>`;
+  }
+
+  if(line!==currentLine){
+   currentLine=line;
+   html+=`<div class="line-title">Ligne ${esc(line)}</div>`;
+  }
+
+  const fibre=r.fibres_naturelles?"Naturelles":r.fibres_synthetiques?"Synthétiques":"Fibre non renseignée";
+
+  html+=`<div class="brush">
+   <div class="brush-size">${esc(r.taille||"—")}</div>
+   <div class="brush-info">
+    <strong>${esc(r.marque||"Marque non renseignée")} · ${esc(r.famille||"Famille non renseignée")}</strong>
+    <span>${esc(r.typologie||"Typologie non renseignée")} · ${esc(fibre)}</span>
+    ${r.commentaire?`<div>${esc(r.commentaire)}</div>`:""}
+    <div><a href="ajouter.html?id=${encodeURIComponent(r.id)}">Modifier la fiche</a></div>
+   </div>
+  </div>`;
+ }
+
+ $("inventory").innerHTML=html;
+}
+
+async function loadInventory(){
+ records=await loadUserPinceaux();
+ renderInventory();
+}
+
+$("filter").addEventListener("input",renderInventory);
+$("logoutBtn").onclick=signOut;
+
+(async()=>{
+ if(!window.PINCEAU_SUPABASE_URL||window.PINCEAU_SUPABASE_URL.includes("VOTRE-PROJET")){
+  $("loginArea").innerHTML='<div class="card"><strong>Configuration nécessaire</strong></div>';
+  return;
+ }
+ await setupAuth(async()=>{
+  $("headerActions").classList.remove("hidden");
+  await loadInventory();
+ });
+})().catch(e=>alert("Erreur de chargement de l’inventaire : "+e.message));
+</script>
+</body>
+</html>
