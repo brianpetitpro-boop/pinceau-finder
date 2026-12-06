@@ -69,9 +69,8 @@ header h1{font-size:19px}
    <div class="itemtop">
     <h2>Retrouver un pinceau</h2>
    </div>
-   <p class="small" id="userEmail"></p>
 
-   <label for="query">Code-barres, référence, marque, famille, colonne ou ligne</label>
+   <label for="query">Code-barres, référence, marque, famille</label>
    <input id="query" placeholder="Saisir une recherche ou scanner un code-barres">
 
    <div class="actions">
@@ -83,7 +82,6 @@ header h1{font-size:19px}
 
   <div class="card">
    <h2>Gestion du rayon</h2>
-   <p class="small">Les fiches sont stockées dans la base de données en ligne et synchronisées entre tes appareils.</p>
    <div class="actions">
     <a class="btn primary" href="ajouter.html">＋ Ajouter un pinceau</a>
    </div>
@@ -109,7 +107,13 @@ header h1{font-size:19px}
 <script>
 let records=[], stream=null, detector=null, scanning=false;
 
+
 function card(r){
+ const fibres=[
+  r.fibres_naturelles?"Naturelles":null,
+  r.fibres_synthetiques?"Synthétiques":null
+ ].filter(Boolean).join(" / ");
+
  return `<div class="result">
  <div class="itemtop">
  <strong>${esc(r.marque||'Marque non renseignée')} · ${esc(r.famille||'Famille non renseignée')}</strong>
@@ -121,14 +125,17 @@ function card(r){
  </div>
  <div class="itemmeta">
  Code-barres : ${esc(r.code_barres||'—')}<br>
- Référence magasin : ${esc(r.reference_magasin||'—')}
+ Référence magasin : ${esc(r.reference_magasin||'—')}<br>
+ Fibres : ${esc(fibres||'Non renseignées')}
  </div>
+ ${r.commentaire?`<div class="itemmeta"><strong>Commentaire :</strong> ${esc(r.commentaire)}</div>`:''}
  <div class="actions">
  <a class="btn secondary" href="ajouter.html?id=${encodeURIComponent(r.id)}">Modifier</a>
  <button class="danger" data-delete="${esc(r.id)}">Supprimer</button>
  </div>
  </div>`;
 }
+
 
 function renderSearch(){
  const q=$("query").value.trim().toLocaleLowerCase("fr");
