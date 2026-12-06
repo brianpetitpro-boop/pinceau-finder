@@ -294,41 +294,47 @@ button:active,
    7. FICHES DE PINCEAUX ET TYPOLOGIES
    ========================================================== */
 
+
+/* Fiches de pinceaux : fond neutre */
+
 .result {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-element);
+  background: #f1f1f1;
+  border: 1px solid #cccccc;
+  border-radius: 12px;
   padding: 13px;
   margin: 10px 0;
-  background: #ffffff;
-  transition: background 0.15s ease;
 }
 
-/* Aquarelle : bleu */
+/* Petites cases colorées selon la typologie */
 
-.result.typologie-aquarelle {
-  background: var(--aquarelle-bg);
-  border-color: var(--aquarelle-border);
+/* Aquarelle : bleu */
+.result.typologie-aquarelle .loc div {
+  background: #d9ecff;
 }
 
 /* Huile / Acrylique : rouge */
-
-.result.typologie-huile {
-  background: var(--huile-bg);
-  border-color: var(--huile-border);
+.result.typologie-huile .loc div {
+  background: #ffdddd;
 }
 
 /* Scolaire : jaune */
-
-.result.typologie-scolaire {
-  background: var(--scolaire-bg);
-  border-color: var(--scolaire-border);
+.result.typologie-scolaire .loc div {
+  background: #fff2b8;
 }
 
 /* Multi-technique : vert */
+.result.typologie-multi .loc div {
+  background: #d9f3df;
+}
 
-.result.typologie-multi {
-  background: var(--multi-bg);
-  border-color: var(--multi-border);
+/* Texte des petites cases */
+.loc div {
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.loc strong {
+  color: #111111;
 }
 
 /* Informations de la fiche */
