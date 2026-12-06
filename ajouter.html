@@ -1,63 +1,308 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#172b25"><title>Pinceau Finder — Ajouter</title><style>
-:root{--bg:#f4f6f2;--card:#fff;--ink:#172b25;--muted:#66736c;--accent:#246b50;--line:#dce4dd;--danger:#a73535}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:#172b25;color:#fff;padding:20px 18px;position:sticky;top:0;z-index:5}
-header h1{font-size:23px;margin:0}header p{margin:4px 0 0;color:#d4e0d8;font-size:13px}
-main{max-width:760px;margin:auto;padding:16px 14px 40px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #13281b0a}
-h2{font-size:18px;margin:0 0 14px}label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
-input,select{width:100%;padding:13px;border:1px solid #cbd6ce;border-radius:10px;background:white;color:var(--ink);font:16px system-ui;min-width:0}
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#54202b">
+<title>Pinceau Finder — Ajouter</title>
+<style>
+:root{--bg:#f6f4f4;--card:#fff;--ink:#292326;--muted:#746a6d;--accent:#8f2638;--line:#e6dadd;--danger:#a12d3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#54202b;color:#fff;padding:16px 18px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.header-copy{min-width:0}
+header h1{font-size:23px;margin:0}
+header p{margin:4px 0 0;color:#f0dfe2;font-size:13px}
+.header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.header-actions button,.header-actions a{white-space:nowrap}
+.header-actions .secondary{background:#f4e9ec;color:#54202b}
+.back-btn{width:42px;height:42px;padding:0;font-size:25px;font-weight:500;background:#f4e9ec;color:#54202b;border-radius:12px;flex:0 0 42px}
+main{max-width:760px;margin:auto;padding:16px 14px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #2b10160a}
+h2{font-size:18px;margin:0 0 14px}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
+input,select{width:100%;padding:13px;border:1px solid #d9cbd0;border-radius:10px;background:white;color:var(--ink);font:16px system-ui;min-width:0}
 button,.btn{border:0;border-radius:12px;padding:12px 14px;font:600 14px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.primary{background:var(--accent);color:white}.secondary{background:#e8eee9;color:var(--ink)}.danger{background:#f8e8e8;color:var(--danger)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions>*{flex:1}
-.small{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}.error{color:var(--danger)}
+.primary{background:var(--accent);color:white}
+.secondary{background:#f4e9ec;color:var(--ink)}
+.danger{background:#f8e9ec;color:var(--danger)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.actions>*{flex:1}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.hidden{display:none!important}
+.error{color:var(--danger)}
 .result{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:#fff}
-.itemtop{display:flex;justify-content:space-between;gap:8px;align-items:start}.itemtop strong{font-size:16px}.itemmeta{font-size:13px;color:var(--muted);margin-top:5px}
-.loc{display:flex;gap:10px;margin:8px 0}.loc div{flex:1;background:#edf4ef;border-radius:10px;padding:10px}.loc strong{display:block;font-size:26px;color:var(--accent)}
-.pill{display:inline-block;background:#e8f1eb;color:#24563f;padding:4px 8px;border-radius:30px;font-size:12px;font-weight:700}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}#video{width:100%;border-radius:12px;background:#111;max-height:300px;object-fit:cover}
+.itemtop{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.itemtop strong{font-size:16px}
+.itemmeta{font-size:13px;color:var(--muted);margin-top:5px}
+.loc{display:flex;gap:10px;margin:8px 0}
+.loc div{flex:1;background:#f8edef;border-radius:10px;padding:10px}
+.loc strong{display:block;font-size:26px;color:var(--accent)}
+.pill{display:inline-block;background:#f8edef;color:#7b2939;padding:4px 8px;border-radius:30px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#video{width:100%;border-radius:12px;background:#111;max-height:300px;object-fit:cover}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-@media(max-width:440px){.grid{grid-template-columns:1fr 1fr}}
-</style></head><body>
-<header><h1>PINCEAU FINDER</h1><p>Ajouter ou modifier une fiche pinceau</p></header>
+@media(max-width:440px){
+ .grid{grid-template-columns:1fr 1fr}
+ header{padding:14px 12px}
+ header h1{font-size:19px}
+ .header-actions{gap:6px}
+ .header-actions button{padding:10px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="header-copy">
+  <h1>PINCEAU FINDER</h1>
+  <p>Ajouter ou modifier une fiche pinceau</p>
+ </div>
+ <div class="header-actions hidden" id="headerActions">
+  <a class="btn back-btn" href="index.html" aria-label="Retour à l’accueil">&lt;</a>
+  <button class="secondary" id="logoutBtn">Déconnexion</button>
+ </div>
+</header>
+
 <main>
  <div id="loginArea"></div>
+
  <div id="appContent" class="hidden">
   <div class="card">
-   <div class="itemtop"><h2 id="formTitle">Enregistrer un pinceau</h2><button class="secondary" id="logoutBtn">Déconnexion</button></div>
+   <div class="itemtop">
+    <h2 id="formTitle">Enregistrer un pinceau</h2>
+   </div>
    <p class="small" id="userEmail"></p>
-   <div class="actions"><a class="btn secondary" href="index.html">⌕ Retour à la recherche</a></div>
-   <div class="grid"><div><label for="colonne">Colonne *</label><input id="colonne" inputmode="numeric" placeholder="Ex. 07"></div><div><label for="ligne">Ligne *</label><input id="ligne" inputmode="numeric" placeholder="Ex. 12"></div></div>
-   <label for="famille">Numéro de série / famille de pinceaux</label><input id="famille" placeholder="Ex. Série 250">
-   <label for="marque">Marque</label><input id="marque" placeholder="Nom de la marque">
-   <label for="typologie">Typologie</label><select id="typologie"><option value="Huile / Acrylique">Huile / Acrylique</option><option value="Aquarelle">Aquarelle</option></select>
-   <label for="code_barres">Code-barres</label><div class="grid"><input id="code_barres" inputmode="numeric" placeholder="Saisir le code-barres"><button class="secondary" id="openScanner" type="button">▣ Scanner</button></div>
-   <label for="reference_magasin">Référence magasin</label><input id="reference_magasin" placeholder="Saisir la référence magasin">
-   <div class="actions"><button class="primary" id="saveBtn">Enregistrer</button><button class="secondary hidden" id="cancelBtn">Annuler la modification</button></div>
+
+   <div class="grid">
+    <div>
+     <label for="colonne">Colonne *</label>
+     <input id="colonne" inputmode="numeric" placeholder="Ex. 07">
+    </div>
+    <div>
+     <label for="ligne">Ligne *</label>
+     <input id="ligne" inputmode="numeric" placeholder="Ex. 12">
+    </div>
+   </div>
+
+   <label for="famille">Numéro de série / famille de pinceaux</label>
+   <input id="famille" placeholder="Ex. Série 250">
+
+   <label for="marque">Marque</label>
+   <input id="marque" placeholder="Nom de la marque">
+
+   <label for="typologie">Typologie</label>
+   <select id="typologie">
+    <option value="Huile / Acrylique">Huile / Acrylique</option>
+    <option value="Aquarelle">Aquarelle</option>
+   </select>
+
+   <label for="code_barres">Code-barres</label>
+   <div class="grid">
+    <input id="code_barres" inputmode="numeric" placeholder="Saisir le code-barres">
+    <button class="secondary" id="openScanner" type="button">▣ Scanner</button>
+   </div>
+
+   <label for="reference_magasin">Référence magasin</label>
+   <input id="reference_magasin" placeholder="Saisir la référence magasin">
+
+   <div class="actions">
+    <button class="primary" id="saveBtn">Enregistrer</button>
+    <button class="secondary hidden" id="cancelBtn">Annuler la modification</button>
+   </div>
+
    <p class="small" id="saveMessage" role="status">Après un ajout, les informations communes sont conservées pour le pinceau suivant.</p>
   </div>
  </div>
- <div class="card hidden" id="scannerCard"><h2>Scanner le code-barres</h2><video id="video" playsinline muted></video><p class="small" id="scanStatus">Autorise l'accès à la caméra si le navigateur le demande.</p><div class="actions"><button class="danger" id="closeScanner">Fermer le scanner</button></div></div>
-</main><footer>Pinceau Finder · Base de données en ligne</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="common.js"></script>
+
+ <div class="card hidden" id="scannerCard">
+  <h2>Scanner le code-barres</h2>
+  <video id="video" playsinline muted></video>
+  <p class="small" id="scanStatus">Autorise l'accès à la caméra si le navigateur le demande.</p>
+  <div class="actions">
+   <button class="danger" id="closeScanner">Fermer le scanner</button>
+  </div>
+ </div>
+</main>
+
+<footer>Pinceau Finder · Base de données en ligne</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+
 <script>
 let editingId=null,stream=null,detector=null,scanning=false;
 const params=new URLSearchParams(location.search);
-function formData(){return {colonne:$("colonne").value.trim(),ligne:$("ligne").value.trim(),famille:$("famille").value.trim(),marque:$("marque").value.trim(),typologie:$("typologie").value,code_barres:$("code_barres").value.trim(),reference_magasin:$("reference_magasin").value.trim()}}
-function fillForm(r){for(const k of ["colonne","ligne","famille","marque","typologie","code_barres","reference_magasin"])$(k).value=r[k]||""}
-function resetAfterAdd(){$("code_barres").value="";$("reference_magasin").value="";$("formTitle").textContent="Pinceau enregistré · suivant";$("saveBtn").textContent="Enregistrer le pinceau suivant";$("code_barres").focus()}
-async function loadEdit(){editingId=params.get("id");if(!editingId)return;const {data,error}=await supabaseClient.from(TABLE).select("*").eq("id",editingId).single();if(error)throw error;fillForm(data);$("formTitle").textContent="Modifier un pinceau";$("saveBtn").textContent="Enregistrer les modifications";$("cancelBtn").classList.remove("hidden")}
-async function saveRecord(){const values=formData();if(!values.colonne||!values.ligne){alert("Renseigne au minimum la colonne et la ligne.");return}const user=await currentUser();const duplicateQuery=supabaseClient.from(TABLE).select("id").or([values.code_barres?`code_barres.eq.${values.code_barres}`:null,values.reference_magasin?`reference_magasin.eq.${values.reference_magasin}`:null].filter(Boolean).join(",")).limit(1);if(values.code_barres||values.reference_magasin){const {data:dups,error:dupError}=await duplicateQuery;if(dupError)throw dupError;if(dups?.some(x=>x.id!==editingId)&&!confirm("Un pinceau avec ce code-barres ou cette référence existe déjà. Enregistrer quand même ?"))return}
- let request;if(editingId)request=supabaseClient.from(TABLE).update(values).eq("id",editingId);else request=supabaseClient.from(TABLE).insert({...values,user_id:user.id});
- const {error}=await request;if(error)throw error;
- if(editingId){alert("Fiche modifiée.");location.href="index.html"}else{resetAfterAdd();showMessage("saveMessage","Pinceau enregistré dans la base de données.")}
+
+function formData(){
+ return {
+  colonne:$("colonne").value.trim(),
+  ligne:$("ligne").value.trim(),
+  famille:$("famille").value.trim(),
+  marque:$("marque").value.trim(),
+  typologie:$("typologie").value,
+  code_barres:$("code_barres").value.trim(),
+  reference_magasin:$("reference_magasin").value.trim()
+ };
 }
+
+function fillForm(r){
+ for(const k of ["colonne","ligne","famille","marque","typologie","code_barres","reference_magasin"])
+  $(k).value=r[k]||"";
+}
+
+function resetAfterAdd(){
+ $("code_barres").value="";
+ $("reference_magasin").value="";
+ $("formTitle").textContent="Pinceau enregistré · suivant";
+ $("saveBtn").textContent="Enregistrer le pinceau suivant";
+ $("code_barres").focus();
+}
+
+async function loadEdit(){
+ editingId=params.get("id");
+ if(!editingId)return;
+
+ const {data,error}=await supabaseClient.from(TABLE).select("*").eq("id",editingId).single();
+ if(error)throw error;
+
+ fillForm(data);
+ $("formTitle").textContent="Modifier un pinceau";
+ $("saveBtn").textContent="Enregistrer les modifications";
+ $("cancelBtn").classList.remove("hidden");
+}
+
+async function saveRecord(){
+ const values=formData();
+
+ if(!values.colonne||!values.ligne){
+  alert("Renseigne au minimum la colonne et la ligne.");
+  return;
+ }
+
+ const user=await currentUser();
+
+ const duplicateQuery=supabaseClient.from(TABLE).select("id")
+ .or([
+  values.code_barres?`code_barres.eq.${values.code_barres}`:null,
+  values.reference_magasin?`reference_magasin.eq.${values.reference_magasin}`:null
+ ].filter(Boolean).join(",")).limit(1);
+
+ if(values.code_barres||values.reference_magasin){
+  const {data:dups,error:dupError}=await duplicateQuery;
+  if(dupError)throw dupError;
+
+  if(dups?.some(x=>x.id!==editingId)&&!confirm("Un pinceau avec ce code-barres ou cette référence existe déjà. Enregistrer quand même ?"))
+   return;
+ }
+
+ let request;
+ if(editingId){
+  request=supabaseClient.from(TABLE).update(values).eq("id",editingId);
+ }else{
+  request=supabaseClient.from(TABLE).insert({...values,user_id:user.id});
+ }
+
+ const {error}=await request;
+ if(error)throw error;
+
+ if(editingId){
+  alert("Fiche modifiée.");
+  location.href="index.html";
+ }else{
+  resetAfterAdd();
+  showMessage("saveMessage","Pinceau enregistré dans la base de données.");
+ }
+}
+
 $("saveBtn").onclick=()=>saveRecord().catch(e=>alert("Enregistrement impossible : "+e.message));
-$("cancelBtn").onclick=()=>location.href="index.html";$("logoutBtn").onclick=signOut;
-async function startScanner(){$("scannerCard").classList.remove("hidden");$("scanStatus").textContent="Demande d’autorisation à Chrome…";if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){$("scanStatus").textContent="La caméra nécessite une adresse HTTPS et un navigateur compatible.";return}try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});$("video").srcObject=stream;await $("video").play();if(!("BarcodeDetector"in window)){$("scanStatus").textContent="Caméra activée, mais lecture automatique non disponible.";return}detector=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128","code_39","itf","codabar"]});$("scanStatus").textContent="Caméra activée. Place le code devant l’objectif.";scanLoop()}catch(e){$("scanStatus").textContent="Impossible d’ouvrir la caméra : "+e.message;stopScanner(false)}}
-async function scanLoop(){if(!stream||scanning)return;scanning=true;try{while(stream){const v=$("video");if(v.readyState>=2){const codes=await detector.detect(v);if(codes.length){$("code_barres").value=codes[0].rawValue;$("scanStatus").textContent="Code lu : "+codes[0].rawValue;stopScanner();break}}await new Promise(r=>setTimeout(r,180))}}catch(e){$("scanStatus").textContent="Lecture impossible. Essaie de mieux éclairer le code."}scanning=false}
-function stopScanner(hide=true){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("video").srcObject=null;if(hide)$("scannerCard").classList.add("hidden");scanning=false}
-$("openScanner").onclick=startScanner;$("closeScanner").onclick=()=>stopScanner();
-(async()=>{if(!window.PINCEAU_SUPABASE_URL||window.PINCEAU_SUPABASE_URL.includes("VOTRE-PROJET")){$("loginArea").innerHTML='<div class="card"><strong>Configuration nécessaire</strong><p class="small">Complète d’abord config.js avec l’URL et la clé publique de ton projet Supabase.</p></div>';return}await setupAuth(async()=>{await loadEdit()})})().catch(e=>alert("Erreur de chargement : "+e.message));
-</script></body></html>
+$("cancelBtn").onclick=()=>location.href="index.html";
+$("logoutBtn").onclick=signOut;
+
+async function startScanner(){
+ $("scannerCard").classList.remove("hidden");
+ $("scanStatus").textContent="Demande d’autorisation à Chrome…";
+
+ if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){
+  $("scanStatus").textContent="La caméra nécessite une adresse HTTPS et un navigateur compatible.";
+  return;
+ }
+
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:{ideal:"environment"}},
+   audio:false
+  });
+
+  $("video").srcObject=stream;
+  await $("video").play();
+
+  if(!("BarcodeDetector"in window)){
+   $("scanStatus").textContent="Caméra activée, mais lecture automatique non disponible.";
+   return;
+  }
+
+  detector=new BarcodeDetector({
+   formats:["ean_13","ean_8","upc_a","upc_e","code_128","code_39","itf","codabar"]
+  });
+
+  $("scanStatus").textContent="Caméra activée. Place le code devant l’objectif.";
+  scanLoop();
+ }catch(e){
+  $("scanStatus").textContent="Impossible d’ouvrir la caméra : "+e.message;
+  stopScanner(false);
+ }
+}
+
+async function scanLoop(){
+ if(!stream||scanning)return;
+ scanning=true;
+
+ try{
+  while(stream){
+   const v=$("video");
+   if(v.readyState>=2){
+    const codes=await detector.detect(v);
+    if(codes.length){
+     $("code_barres").value=codes[0].rawValue;
+     $("scanStatus").textContent="Code lu : "+codes[0].rawValue;
+     stopScanner();
+     break;
+    }
+   }
+   await new Promise(r=>setTimeout(r,180));
+  }
+ }catch(e){
+  $("scanStatus").textContent="Lecture impossible. Essaie de mieux éclairer le code.";
+ }
+ scanning=false;
+}
+
+function stopScanner(hide=true){
+ if(stream){
+  stream.getTracks().forEach(t=>t.stop());
+  stream=null;
+ }
+ $("video").srcObject=null;
+ if(hide)$("scannerCard").classList.add("hidden");
+ scanning=false;
+}
+
+$("openScanner").onclick=startScanner;
+$("closeScanner").onclick=()=>stopScanner();
+
+(async()=>{
+ if(!window.PINCEAU_SUPABASE_URL||window.PINCEAU_SUPABASE_URL.includes("VOTRE-PROJET")){
+  $("loginArea").innerHTML='<div class="card"><strong>Configuration nécessaire</strong><p class="small">Complète d’abord config.js avec l’URL et la clé publique de ton projet Supabase.</p></div>';
+  return;
+ }
+
+ await setupAuth(async()=>{
+  $("headerActions").classList.remove("hidden");
+  await loadEdit();
+ });
+})().catch(e=>alert("Erreur de chargement : "+e.message));
+</script>
+</body>
+</html>
