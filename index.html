@@ -121,26 +121,21 @@ function card(r){
 }
 
 
+
 function renderSearch(){
  const q=$("query").value.trim().toLocaleLowerCase("fr");
 
- // Aucun affichage tant qu'aucune recherche n'est saisie.
+ // Aucun résultat tant que la recherche est vide.
  if(!q){
   $("searchResults").innerHTML="";
   return;
  }
 
- const out=records.filter(r=>[
-  r.code_barres,
-  r.reference_magasin,
-  r.marque,
-  r.famille,
-  r.typologie,
-  r.ligne,
-  r.colonne,
-  r.taille,
-  r.commentaire
- ].some(v=>String(v||"").toLocaleLowerCase("fr").includes(q)));
+ // Recherche exacte uniquement dans les 4 champs autorisés.
+ const out=records.filter(r=>
+  [r.reference_magasin, r.code_barres, r.famille, r.taille]
+   .some(v=>String(v ?? "").trim().toLocaleLowerCase("fr")===q)
+ );
 
  $("searchResults").innerHTML=out.length
   ?out.map(card).join("")
@@ -150,6 +145,7 @@ function renderSearch(){
   b.onclick=()=>deleteRecord(b.dataset.delete);
  });
 }
+
 
 async function refresh(){
  records=await loadUserPinceaux();
