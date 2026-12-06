@@ -120,15 +120,35 @@ function card(r){
  </div>`;
 }
 
+
 function renderSearch(){
  const q=$("query").value.trim().toLocaleLowerCase("fr");
- const out=records.filter(r=>!q||[
-  r.code_barres,r.reference_magasin,r.marque,r.famille,
-  r.typologie,r.ligne,r.colonne,r.taille,r.commentaire
+
+ // Aucun affichage tant qu'aucune recherche n'est saisie.
+ if(!q){
+  $("searchResults").innerHTML="";
+  return;
+ }
+
+ const out=records.filter(r=>[
+  r.code_barres,
+  r.reference_magasin,
+  r.marque,
+  r.famille,
+  r.typologie,
+  r.ligne,
+  r.colonne,
+  r.taille,
+  r.commentaire
  ].some(v=>String(v||"").toLocaleLowerCase("fr").includes(q)));
 
- $("searchResults").innerHTML=out.length?out.map(card).join(""):'<p class="small">Aucun résultat.</p>';
- document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteRecord(b.dataset.delete));
+ $("searchResults").innerHTML=out.length
+  ?out.map(card).join("")
+  :'<p class="small">Aucun résultat.</p>';
+
+ document.querySelectorAll("[data-delete]").forEach(b=>{
+  b.onclick=()=>deleteRecord(b.dataset.delete);
+ });
 }
 
 async function refresh(){
