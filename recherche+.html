@@ -34,19 +34,21 @@
   <div class="grid">
    <div><label for="adv_colonne">Colonne</label><input id="adv_colonne" placeholder="Ex. 01, Léo 2"></div>
    <div><label for="adv_ligne">Ligne</label><input id="adv_ligne" placeholder="Ex. 12"></div>
-  </div>
-
-  <h3 class="search-section-title">Identification du pinceau</h3>
-  <label for="adv_marque">Marque</label>
+   <label for="adv_marque">Marque</label>
   <select id="adv_marque">
    <option value="">Toutes les marques</option>
    <option>Borciani Bonazzi</option><option>Da Vinci</option><option>Gerstaecker</option><option>ILA</option><option>Isabey</option><option>Jax-Hair</option><option>Kum</option><option>Léonard</option><option>Linéo</option><option>Pébéo</option><option>Pentel</option><option>Raphaël</option><option>Royal and Langnickel</option><option>Winsor and Newton</option>
   </select>
-  <label for="adv_famille">Numéro de série / famille</label><input id="adv_famille" placeholder="Ex. 250">
-  <label for="adv_typologie">Typologie</label>
+  </div>
+
+  <h3 class="search-section-title">Identification du pinceau</h3>
+   <label for="adv_typologie">Typologie</label>
   <select id="adv_typologie">
    <option value="">Toutes les typologies</option><option>Huile / Acrylique</option><option>Aquarelle</option><option>Scolaire</option><option>Multi-technique</option>
   </select>
+   <label for="adv_fibres">Type de fibres</label>
+  <select id="adv_fibres"><option value="">Tous les types</option><option value="naturelles">Naturelles</option><option value="synthetiques">Synthétiques</option></select>  
+  <label for="adv_famille">Numéro de série / famille</label><input id="adv_famille" placeholder="Ex. 250">
   <label for="adv_forme_pointe">Forme de pointe</label>
   <select id="adv_forme_pointe">
    <option value="">Toutes les formes</option>
@@ -54,14 +56,12 @@
   </select>
   <label for="adv_taille">Taille</label><input id="adv_taille" placeholder="Ex. 3, 12, 3/0, 5/0">
 
-  <h3 class="search-section-title">Références et matières</h3>
+  <h3 class="search-section-title">Références</h3>
   <div class="grid">
    <div><label for="adv_code_barres">Code-barres</label><input id="adv_code_barres" inputmode="numeric" placeholder="Code-barres exact"></div>
    <div><label for="adv_reference_magasin">Référence magasin</label><input id="adv_reference_magasin" placeholder="Référence exacte"></div>
   </div>
-  <label for="adv_fibres">Type de fibres</label>
-  <select id="adv_fibres"><option value="">Tous les types</option><option value="naturelles">Naturelles</option><option value="synthetiques">Synthétiques</option></select>
-
+ 
   <h3 class="search-section-title">Commentaire</h3>
   <label for="adv_commentaire">Mot ou expression</label><input id="adv_commentaire" placeholder="Recherche dans le commentaire">
 
