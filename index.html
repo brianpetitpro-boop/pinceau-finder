@@ -5,217 +5,650 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#54202b">
+
 <title>MAIS OU VA CE PINCEAU ? — Recherche</title>
-<link rel="stylesheet" href="style.css?v=2">
- <link rel="icon" type="image/png" href="image_temporaire.png">
+
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="icon" type="image/png" href="image_temporaire.png">
+
+<style>
+/* =========================================
+   RECHERCHE AVANCÉE
+   ========================================= */
+
+.advanced-search {
+  margin-top: 20px;
+  border-top: 1px solid #e1d5d7;
+  padding-top: 12px;
+}
+
+.advanced-search summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #54202b;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 8px;
+}
+
+.advanced-search summary::-webkit-details-marker {
+  display: none;
+}
+
+.advanced-arrow {
+  font-size: 22px;
+  line-height: 1;
+  transition: transform .2s ease;
+}
+
+.advanced-search[open] .advanced-arrow {
+  transform: rotate(180deg);
+}
+
+.advanced-content {
+  margin-top: 15px;
+  padding: 14px;
+  background: #faf6f5;
+  border: 1px solid #eadbdd;
+  border-radius: 12px;
+}
+
+.advanced-content > .small {
+  margin-top: 0;
+  text-align: center;
+}
+
+.advanced-content .actions {
+  margin-top: 18px;
+}
+
+.advanced-content .actions button {
+  width: 100%;
+  justify-content: center;
+}
+</style>
 </head>
+
 <body>
+
 <header>
  <div class="header-copy">
   <h1>MAIS OU VA CE PINCEAU ?</h1>
   <p>Recherche et localisation du rayon</p>
  </div>
+
  <div class="header-actions hidden" id="headerActions">
- <button class="secondary" id="logoutBtn">
-  <svg width="18" height="18" viewBox="0 0 24 24"
-       fill="none" stroke="currentColor"
-       stroke-width="2" stroke-linecap="round"
-       stroke-linejoin="round"
-       style="vertical-align:middle; margin-right:6px;">
+  <button class="secondary" id="logoutBtn">
+   <svg width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round"
+        style="vertical-align:middle; margin-right:6px;">
     <path d="M10 17l5-5-5-5"/>
     <path d="M15 12H3"/>
     <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
-  </svg>
-</button>
+   </svg>
+  </button>
  </div>
 </header>
 
 <main>
+
  <div id="loginArea"></div>
+
  <div id="appContent" class="hidden">
+
+  <!-- CARTE DE RECHERCHE -->
   <div class="card">
+
    <h2>Retrouver un pinceau</h2>
-   <label for="query">Code-barres, référence, famille, taille</label>
-   <input id="query" placeholder="Saisir une recherche ou scanner un code-barres">
+
+   <!-- RECHERCHE RAPIDE -->
+   <label for="query">Code-barres ou référence magasin</label>
+   <input
+    id="query"
+    placeholder="Saisir un code-barres ou une référence"
+   >
+
    <div class="actions">
     <button class="primary" id="searchBtn">Rechercher</button>
     <button class="secondary" id="scanBtn">▣ Scanneur vidéo</button>
    </div>
+
+   <!-- RECHERCHE AVANCÉE -->
+   <details class="advanced-search">
+
+    <summary>
+     <span class="advanced-arrow">⌄</span>
+     Recherche avancée
+    </summary>
+
+    <div class="advanced-content">
+
+     <p class="small">
+      Renseigne uniquement les caractéristiques que tu connais.
+      Tous les critères renseignés seront pris en compte.
+     </p>
+
+     <div class="grid">
+      <div>
+       <label for="adv_colonne">Colonne</label>
+       <input id="adv_colonne" placeholder="Ex. 01, Léo 2">
+      </div>
+
+      <div>
+       <label for="adv_ligne">Ligne</label>
+       <input id="adv_ligne" placeholder="Ex. 12">
+      </div>
+     </div>
+
+     <label for="adv_marque">Marque</label>
+     <select id="adv_marque">
+      <option value="">Toutes les marques</option>
+      <option value="Borciani Bonazzi">Borciani Bonazzi</option>
+      <option value="Da Vinci">Da Vinci</option>
+      <option value="Gerstaecker">Gerstaecker</option>
+      <option value="ILA">ILA</option>
+      <option value="Isabey">Isabey</option>
+      <option value="Jax-Hair">Jax-Hair</option>
+      <option value="Kum">Kum</option>
+      <option value="Léonard">Léonard</option>
+      <option value="Linéo">Linéo</option>
+      <option value="Pébéo">Pébéo</option>
+      <option value="Pentel">Pentel</option>
+      <option value="Raphaël">Raphaël</option>
+      <option value="Royal and Langnickel">Royal and Langnickel</option>
+      <option value="Winsor and Newton">Winsor and Newton</option>
+     </select>
+
+     <label for="adv_famille">Numéro de série / famille de pinceaux</label>
+     <input id="adv_famille" placeholder="Ex. 250">
+
+     <label for="adv_typologie">Typologie</label>
+     <select id="adv_typologie">
+      <option value="">Toutes les typologies</option>
+      <option value="Huile / Acrylique">Huile / Acrylique</option>
+      <option value="Aquarelle">Aquarelle</option>
+      <option value="Scolaire">Scolaire</option>
+      <option value="Multi-technique">Multi-technique</option>
+     </select>
+
+     <label for="adv_forme_pointe">Forme de pointe</label>
+     <select id="adv_forme_pointe">
+      <option value="">Toutes les formes</option>
+      <option>Amande</option>
+      <option>Biseau</option>
+      <option>Brosse</option>
+      <option>Carrée et biseautée</option>
+      <option>Eventail</option>
+      <option>Eventail cranté</option>
+      <option>Langue de chat</option>
+      <option>Mouilleur</option>
+      <option>Palette</option>
+      <option>Peigne</option>
+      <option>Pied de biche</option>
+      <option>Pinceau à brèche</option>
+      <option>Pinceau à chiqueter</option>
+      <option>Plate</option>
+      <option>Plate courte</option>
+      <option>Plate longue</option>
+      <option>Queue de baleine</option>
+      <option>Queue de morue</option>
+      <option>Ronde</option>
+      <option>Ronde courte</option>
+      <option>Ronde longue</option>
+      <option>Sabre</option>
+      <option>Spalter</option>
+      <option>Traceur</option>
+      <option>Trainard</option>
+      <option>Trident</option>
+      <option>Usée bombée</option>
+     </select>
+
+     <label for="adv_taille">Taille du pinceau</label>
+     <input id="adv_taille" placeholder="Ex. 3, 12, 3/0, 5/0">
+
+     <label for="adv_fibres">Type de fibres</label>
+     <select id="adv_fibres">
+      <option value="">Tous les types</option>
+      <option value="naturelles">Naturelles</option>
+      <option value="synthetiques">Synthétiques</option>
+     </select>
+
+     <label for="adv_code_barres">Code-barres</label>
+     <input id="adv_code_barres" placeholder="Code-barres">
+
+     <label for="adv_reference_magasin">Référence magasin</label>
+     <input id="adv_reference_magasin" placeholder="Référence magasin">
+
+     <label for="adv_commentaire">Commentaire</label>
+     <input id="adv_commentaire" placeholder="Mot ou expression à rechercher">
+
+     <div class="actions">
+      <button class="primary" id="advancedSearchBtn">
+       Lancer la recherche avancée
+      </button>
+     </div>
+
+    </div>
+   </details>
+
+   <!-- RÉSULTATS -->
    <div id="searchResults"></div>
+
   </div>
 
+  <!-- GESTION DU RAYON -->
   <div class="card">
    <h2>Gestion du rayon</h2>
+
    <div class="actions">
     <a class="btn primary" href="ajouter.html">＋ Ajouter</a>
     <a class="btn secondary" href="inventaire.html">📁 Inventaire</a>
    </div>
   </div>
+
  </div>
 
+ <!-- SCANNER -->
  <div class="card hidden" id="scannerCard">
   <h2>Scanner un code-barres</h2>
   <video id="video" playsinline muted></video>
   <p class="small" id="scanStatus"></p>
+
   <div class="actions">
    <button class="danger" id="closeScanner">Fermer le scanner</button>
   </div>
  </div>
+
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="common.js"></script>
+
 <script>
-let records=[],stream=null,detector=null,scanning=false;
+let records = [];
+let stream = null;
+let detector = null;
+let scanning = false;
 
-function typologieClass(typologie){
- const t=String(typologie||"").toLocaleLowerCase("fr");
 
- if(t.includes("aquarelle")) return "typologie-aquarelle";
- if(t.includes("huile")) return "typologie-huile";
- if(t.includes("scolaire")) return "typologie-scolaire";
- if(t.includes("multi")) return "typologie-multi";
+/* =========================================
+   COULEURS DES TYPOLOGIES
+   ========================================= */
+
+function typologieClass(typologie) {
+ const t = String(typologie || "").toLocaleLowerCase("fr");
+
+ if (t.includes("aquarelle")) return "typologie-aquarelle";
+ if (t.includes("huile")) return "typologie-huile";
+ if (t.includes("scolaire")) return "typologie-scolaire";
+ if (t.includes("multi")) return "typologie-multi";
 
  return "";
 }
- 
-function card(r){
- const fibres=r.fibres_naturelles?"Naturelles":r.fibres_synthetiques?"Synthétiques":"Non renseignées";
-return `<div class="result ${typologieClass(r.typologie)}">
+
+
+/* =========================================
+   AFFICHAGE D'UNE FICHE
+   ========================================= */
+
+function card(r) {
+
+ const fibres = r.fibres_naturelles
+  ? "Naturelles"
+  : r.fibres_synthetiques
+   ? "Synthétiques"
+   : "Non renseignées";
+
+ return `<div class="result ${typologieClass(r.typologie)}">
+
   <div class="itemtop">
-   <strong>${esc(r.marque||'Marque non renseignée')} · ${esc(r.famille||'Famille non renseignée')}</strong>
-   <span class="pill">${esc(r.typologie||'—')}</span>
+   <strong>
+    ${esc(r.marque || "Marque non renseignée")}
+    · ${esc(r.famille || "Famille non renseignée")}
+   </strong>
+
+   <span class="pill">${esc(r.typologie || "—")}</span>
   </div>
+
   <div class="loc">
-   <div><span class="small">COLONNE</span><strong>${esc(r.colonne||'—')}</strong></div>
-   <div><span class="small">LIGNE</span><strong>${esc(r.ligne||'—')}</strong></div>
+   <div>
+    <span class="small">COLONNE</span>
+    <strong>${esc(r.colonne || "—")}</strong>
+   </div>
+
+   <div>
+    <span class="small">LIGNE</span>
+    <strong>${esc(r.ligne || "—")}</strong>
+   </div>
   </div>
+
   <div class="itemmeta">
-   Taille : ${esc(r.taille||'Non renseignée')}<br>
+   Taille : ${esc(r.taille || "Non renseignée")}<br>
+   Forme de pointe : ${esc(r.forme_pointe || "Non renseignée")}<br>
    Fibres : ${esc(fibres)}<br>
-   Code-barres : ${esc(r.code_barres||'—')}<br>
-   Référence magasin : ${esc(r.reference_magasin||'—')}
+   Code-barres : ${esc(r.code_barres || "—")}<br>
+   Référence magasin : ${esc(r.reference_magasin || "—")}
   </div>
-  ${r.commentaire?`<div class="itemmeta"><strong>Commentaire :</strong> ${esc(r.commentaire)}</div>`:''}
+
+  ${r.commentaire
+   ? `<div class="itemmeta"><strong>Commentaire :</strong> ${esc(r.commentaire)}</div>`
+   : ""}
+
   <div class="actions">
-   <a class="btn secondary" href="ajouter.html?id=${encodeURIComponent(r.id)}">Modifier</a>
-   <button class="danger" data-delete="${esc(r.id)}">Supprimer</button>
+   <a class="btn secondary" href="ajouter.html?id=${encodeURIComponent(r.id)}">
+    Modifier
+   </a>
+
+   <button class="danger" data-delete="${esc(r.id)}">
+    Supprimer
+   </button>
   </div>
+
  </div>`;
 }
 
 
+/* =========================================
+   AFFICHAGE DES RÉSULTATS
+   ========================================= */
 
-function renderSearch(){
- const q=$("query").value.trim().toLocaleLowerCase("fr");
+function displayResults(out) {
 
- // Aucun résultat tant que la recherche est vide.
- if(!q){
-  $("searchResults").innerHTML="";
-  return;
- }
+ $("searchResults").innerHTML = out.length
+  ? out.map(card).join("")
+  : '<p class="small">Aucun pinceau ne correspond aux critères renseignés.</p>';
 
- // Recherche exacte uniquement dans les 4 champs autorisés.
- const out=records.filter(r=>
-  [r.reference_magasin, r.code_barres, r.famille, r.taille]
-   .some(v=>String(v ?? "").trim().toLocaleLowerCase("fr")===q)
- );
-
- $("searchResults").innerHTML=out.length
-  ?out.map(card).join("")
-  :'<p class="small">Aucun résultat.</p>';
-
- document.querySelectorAll("[data-delete]").forEach(b=>{
-  b.onclick=()=>deleteRecord(b.dataset.delete);
+ document.querySelectorAll("[data-delete]").forEach(b => {
+  b.onclick = () => deleteRecord(b.dataset.delete);
  });
+
 }
 
 
-async function refresh(){
- records=await loadUserPinceaux();
+/* =========================================
+   RECHERCHE RAPIDE
+   Référence magasin ou code-barres uniquement
+   ========================================= */
+
+function renderSearch() {
+
+ const q = $("query").value.trim().toLocaleLowerCase("fr");
+
+ if (!q) {
+  $("searchResults").innerHTML = "";
+  return;
+ }
+
+ const out = records.filter(r =>
+  [r.reference_magasin, r.code_barres]
+   .some(v => String(v ?? "").trim().toLocaleLowerCase("fr") === q)
+ );
+
+ displayResults(out);
+}
+
+
+/* =========================================
+   RECHERCHE AVANCÉE
+   Tous les critères renseignés sont cumulés
+   ========================================= */
+
+function renderAdvancedSearch() {
+
+ const getValue = id => $(id).value.trim();
+ const normalize = value =>
+  String(value ?? "").trim().toLocaleLowerCase("fr");
+
+ const criteria = [
+  ["colonne", getValue("adv_colonne")],
+  ["ligne", getValue("adv_ligne")],
+  ["marque", getValue("adv_marque")],
+  ["famille", getValue("adv_famille")],
+  ["typologie", getValue("adv_typologie")],
+  ["forme_pointe", getValue("adv_forme_pointe")],
+  ["taille", getValue("adv_taille")],
+  ["code_barres", getValue("adv_code_barres")],
+  ["reference_magasin", getValue("adv_reference_magasin")]
+ ].filter(([, value]) => value !== "");
+
+ const fibres = getValue("adv_fibres");
+ const commentaire = normalize(getValue("adv_commentaire"));
+
+ if (criteria.length === 0 && !fibres && !commentaire) {
+  $("searchResults").innerHTML =
+   '<p class="small">Renseigne au moins un critère pour lancer la recherche.</p>';
+  return;
+ }
+
+ const out = records.filter(r => {
+
+  // Chaque champ renseigné doit correspondre exactement.
+  const matchesFields = criteria.every(([field, value]) =>
+   normalize(r[field]) === normalize(value)
+  );
+
+  // Type de fibres.
+  const matchesFibres = !fibres ||
+   (fibres === "naturelles" && r.fibres_naturelles === true) ||
+   (fibres === "synthetiques" && r.fibres_synthetiques === true);
+
+  // Le commentaire peut être une partie du texte enregistré.
+  const matchesCommentaire = !commentaire ||
+   normalize(r.commentaire).includes(commentaire);
+
+  return matchesFields && matchesFibres && matchesCommentaire;
+ });
+
+ displayResults(out);
+}
+
+
+/* =========================================
+   CHARGEMENT DES DONNÉES
+   ========================================= */
+
+async function refresh() {
+ records = await loadUserPinceaux();
  renderSearch();
 }
 
-async function deleteRecord(id){
- if(!confirm("Supprimer définitivement cette fiche ?"))return;
- const {error}=await supabaseClient.from(TABLE).delete().eq("id",id);
- if(error)alert("Suppression impossible : "+error.message);
- else await refresh();
+
+/* =========================================
+   SUPPRESSION D'UNE FICHE
+   ========================================= */
+
+async function deleteRecord(id) {
+
+ if (!confirm("Supprimer définitivement cette fiche ?")) return;
+
+ const { error } = await supabaseClient
+  .from(TABLE)
+  .delete()
+  .eq("id", id);
+
+ if (error) {
+  alert("Suppression impossible : " + error.message);
+ } else {
+  await refresh();
+ }
 }
 
-$("searchBtn").onclick=renderSearch;
-$("query").addEventListener("keydown",e=>{if(e.key==="Enter")renderSearch();});
-$("logoutBtn").onclick=signOut;
 
-async function startScanner(){
+/* =========================================
+   ÉVÉNEMENTS DES BOUTONS
+   ========================================= */
+
+$("searchBtn").onclick = renderSearch;
+
+$("query").addEventListener("keydown", e => {
+ if (e.key === "Enter") renderSearch();
+});
+
+$("advancedSearchBtn").onclick = renderAdvancedSearch;
+
+$("logoutBtn").onclick = signOut;
+
+
+/* =========================================
+   SCANNER VIDÉO
+   ========================================= */
+
+async function startScanner() {
+
  $("scannerCard").classList.remove("hidden");
- $("scanStatus").textContent="Demande d’autorisation à Chrome…";
- if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){
-  $("scanStatus").textContent="La caméra nécessite une adresse HTTPS et un navigateur compatible.";
+ $("scanStatus").textContent = "Demande d’autorisation à Chrome…";
+
+ if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+  $("scanStatus").textContent =
+   "La caméra nécessite une adresse HTTPS et un navigateur compatible.";
   return;
  }
- try{
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
-  $("video").srcObject=stream;
+
+ try {
+
+  stream = await navigator.mediaDevices.getUserMedia({
+   video: { facingMode: { ideal: "environment" } },
+   audio: false
+  });
+
+  $("video").srcObject = stream;
   await $("video").play();
-  if(!("BarcodeDetector"in window)){
-   $("scanStatus").textContent="Caméra activée, mais lecture automatique non disponible sur ce navigateur.";
+
+  if (!("BarcodeDetector" in window)) {
+   $("scanStatus").textContent =
+    "Caméra activée, mais lecture automatique non disponible sur ce navigateur.";
    return;
   }
-  detector=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128","code_39","itf","codabar"]});
-  $("scanStatus").textContent="Caméra activée. Place le code devant l’objectif.";
+
+  detector = new BarcodeDetector({
+   formats: [
+    "ean_13",
+    "ean_8",
+    "upc_a",
+    "upc_e",
+    "code_128",
+    "code_39",
+    "itf",
+    "codabar"
+   ]
+  });
+
+  $("scanStatus").textContent =
+   "Caméra activée. Place le code devant l’objectif.";
+
   scanLoop();
- }catch(e){
-  $("scanStatus").textContent="Impossible d’ouvrir la caméra : "+e.message;
+
+ } catch (e) {
+
+  $("scanStatus").textContent =
+   "Impossible d’ouvrir la caméra : " + e.message;
+
   stopScanner(false);
  }
 }
 
-async function scanLoop(){
- if(!stream||scanning)return;
- scanning=true;
- try{
-  while(stream){
-   const v=$("video");
-   if(v.readyState>=2){
-    const codes=await detector.detect(v);
-    if(codes.length){
-     $("query").value=codes[0].rawValue;
+
+async function scanLoop() {
+
+ if (!stream || scanning) return;
+
+ scanning = true;
+
+ try {
+
+  while (stream) {
+
+   const v = $("video");
+
+   if (v.readyState >= 2) {
+
+    const codes = await detector.detect(v);
+
+    if (codes.length) {
+
+     $("query").value = codes[0].rawValue;
      renderSearch();
-     $("scanStatus").textContent="Code lu : "+codes[0].rawValue;
+
+     $("scanStatus").textContent =
+      "Code lu : " + codes[0].rawValue;
+
      stopScanner();
      break;
     }
    }
-   await new Promise(r=>setTimeout(r,180));
+
+   await new Promise(r => setTimeout(r, 180));
   }
- }catch(e){
-  $("scanStatus").textContent="Lecture impossible. Essaie de mieux éclairer le code.";
+
+ } catch (e) {
+
+  $("scanStatus").textContent =
+   "Lecture impossible. Essaie de mieux éclairer le code.";
+
  }
- scanning=false;
+
+ scanning = false;
 }
 
-function stopScanner(hide=true){
- if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
- $("video").srcObject=null;
- if(hide)$("scannerCard").classList.add("hidden");
- scanning=false;
-}
-$("scanBtn").onclick=startScanner;
-$("closeScanner").onclick=()=>stopScanner();
 
-(async()=>{
- if(!window.PINCEAU_SUPABASE_URL||window.PINCEAU_SUPABASE_URL.includes("VOTRE-PROJET")){
-  $("loginArea").innerHTML='<div class="card"><strong>Configuration nécessaire</strong></div>';
+function stopScanner(hide = true) {
+
+ if (stream) {
+  stream.getTracks().forEach(t => t.stop());
+  stream = null;
+ }
+
+ $("video").srcObject = null;
+
+ if (hide) {
+  $("scannerCard").classList.add("hidden");
+ }
+
+ scanning = false;
+}
+
+
+$("scanBtn").onclick = startScanner;
+$("closeScanner").onclick = () => stopScanner();
+
+
+/* =========================================
+   INITIALISATION
+   ========================================= */
+
+(async () => {
+
+ if (
+  !window.PINCEAU_SUPABASE_URL ||
+  window.PINCEAU_SUPABASE_URL.includes("VOTRE-PROJET")
+ ) {
+
+  $("loginArea").innerHTML =
+   '<div class="card"><strong>Configuration nécessaire</strong></div>';
+
   return;
  }
- await setupAuth(async()=>{
+
+ await setupAuth(async () => {
+
   $("headerActions").classList.remove("hidden");
+
   await refresh();
+
  });
-})().catch(e=>alert("Erreur de connexion à la base : "+e.message));
- 
+
+})().catch(e =>
+ alert("Erreur de connexion à la base : " + e.message)
+);
+
 </script>
+
 </body>
 </html>
