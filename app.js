@@ -180,6 +180,10 @@ async function initAdvancedSearch() {
     $("adv_commentaire").value = "";
     $("searchResults").innerHTML = "";
   };
+   initScanner("advScanBtn", value => {
+  $("adv_code_barres").value = value;
+  $("advancedSearchBtn").click();
+});
 }
 
 /* ---------- Inventaire et tri des tailles ---------- */
@@ -353,6 +357,7 @@ async function initScanner(buttonId, onCodeRead) {
       $("scanStatus").textContent = "Impossible d’ouvrir la caméra : " + error.message;
       stopScanner(false);
     }
+     
   };
   $("closeScanner").onclick = () => stopScanner();
 }
