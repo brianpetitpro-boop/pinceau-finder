@@ -153,3 +153,7 @@ button:active,.btn:active { transform: scale(.98); }
   .fiber-options label { font-size: 13px; }
   .actions { gap: 7px; }
 }
+
+h2 {
+  text-align: center;
+}
