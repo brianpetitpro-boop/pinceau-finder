@@ -82,18 +82,17 @@ function card(r){
 
  return `<div class="result ${typologieClass(r.typologie)}">
   <div class="itemtop">
-   <strong>${esc(r.marque||'Marque non renseignée')} · ${esc(r.famille||'Famille non renseignée')}</strong>
-   <span class="pill">${esc(r.typologie||'—')}</span>
+   <strong>${esc(r.marque||'Marque non renseignée')} · ${esc(r.famille||'Famille non renseignée')} · Référence magasin : ${esc(r.reference_magasin||'—')}</strong>
+   <span class="pill">Taille : ${esc(r.taille||'Non renseignée')} · Usage :${esc(r.typologie||'—')}</span>
   </div>
   <div class="loc">
    <div><span class="small">COLONNE</span><strong>${esc(r.colonne||'—')}</strong></div>
    <div><span class="small">LIGNE</span><strong>${esc(r.ligne||'—')}</strong></div>
   </div>
   <div class="itemmeta">
-   Taille : ${esc(r.taille||'Non renseignée')}<br>
+   Forme de pointe : ${esc(r.forme_pointe||'Non renseignée')}<br>
    Fibres : ${esc(fibres)}<br>
    Code-barres : ${esc(r.code_barres||'—')}<br>
-   Référence magasin : ${esc(r.reference_magasin||'—')}
   </div>
   ${r.commentaire?`<div class="itemmeta"><strong>Commentaire :</strong> ${esc(r.commentaire)}</div>`:''}
   <div class="actions">
