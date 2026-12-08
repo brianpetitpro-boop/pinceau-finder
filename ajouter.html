@@ -97,11 +97,11 @@
     </div>
    </div>
 
-   <label for="famille">Numéro de série / famille de pinceaux</label>
-   <input id="famille" inputmode="numeric" placeholder="Ex. 250">
-
    <label for="marque">Marque</label>
    <input id="marque" placeholder="Nom de la marque">
+
+   <label for="famille">Numéro de série / famille de pinceaux</label>
+   <input id="famille" inputmode="numeric" placeholder="Ex. 250">
 
    <label for="typologie">Typologie</label>
    <select id="typologie">
@@ -110,6 +110,37 @@
     <option value="Scolaire">Scolaire</option>
     <option value="Multi-technique">Multi-technique</option>
    </select>
+
+   <label for="forme_pointe">Forme de pointe</label>
+   <select id="forme_pointe">
+    <option value="Amande">Amande</option>
+    <option value="Biseau">Biseau</option>
+    <option value="Brosse">Brosse</option>
+    <option value="Carrée et biseautée">Carrée et biseautée</option>
+    <option value="Eventail">Eventail</option>
+    <option value="Eventail cranté">Eventail cranté</option>
+    <option value="Langue de chat">Langue de chat</option>
+    <option value="Mouilleur">Mouilleur</option>
+    <option value="Palette">Palette</option>
+    <option value="Peigne">Peigne</option>
+    <option value="Pied de biche">Pied de biche</option>
+    <option value="Pinceau à brèche">Pinceau à brèche</option>
+    <option value="Pinceau à chiqueter">Pinceau à chiqueter</option>
+    <option value="Plate">Plate</option>
+    <option value="Plate courte">Plate courte</option>
+    <option value="Plate longue">Plate longue</option>
+    <option value="Queue de baleine">Queue de baleine</option>
+    <option value="Queue de morue">Queue de morue</option>
+    <option value="Ronde">Ronde</option>
+    <option value="Ronde courte">Ronde courte</option>
+    <option value="Ronde longue">Ronde longue</option>
+    <option value="Sabre">Sabre</option>
+    <option value="Spalter">Spalter</option>
+    <option value="Traceur">Traceur</option>
+    <option value="Trainard">Trainard</option>
+    <option value="Trident">Trident</option>
+    <option value="Usée bombée">Usée bombée</option>
+</select>
 
    <label>Type de fibres </label>
    <div class="fiber-options">
@@ -167,9 +198,10 @@ function formData(){
   colonne:$("colonne").value.trim(),
   ligne:$("ligne").value.trim(),
   taille:$("taille").value.trim(),
-  famille:$("famille").value.trim(),
   marque:$("marque").value.trim(),
+  famille:$("famille").value.trim(),
   typologie:$("typologie").value,
+  forme_pointe:$("forme_pointe").value,
   fibres_naturelles:$("fibres_naturelles").checked,
   fibres_synthetiques:$("fibres_synthetiques").checked,
   code_barres:$("code_barres").value.trim(),
@@ -179,7 +211,7 @@ function formData(){
 }
 
 function fillForm(r){
- for(const k of ["colonne","ligne","taille","famille","marque","typologie","code_barres","reference_magasin","commentaire"]){
+ for(const k of ["colonne","ligne","taille","famille","marque","typologie","forme_pointe","code_barres","reference_magasin","commentaire"]){
   $(k).value=r[k]||"";
  }
  $("fibres_naturelles").checked=!!r.fibres_naturelles;
