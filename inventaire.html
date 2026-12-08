@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>MAIS OU VA CE PINCEAU ? — Inventaire</title>
-<link rel="stylesheet" href="personnalisation.css?v=5">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="personnalisation.css?v=6">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="icon" type="image/png" href="image_temporaire.png">
 </head>
 <body data-page="inventory">
-
 <header>
  <div class="header-copy">
   <h1>MAIS OU VA CE PINCEAU ?</h1>
@@ -21,25 +20,52 @@
   <button class="secondary" id="logoutBtn" aria-label="Déconnexion" title="Déconnexion">⇥</button>
  </div>
 </header>
-
 <main>
  <div id="loginArea"></div>
  <div id="appContent" class="hidden">
+  <section class="card">
+   <h2>Inventaire</h2>
+   <div class="filters">
+    <div><label for="filterColonne">Colonne</label><input id="filterColonne" placeholder="Toutes les colonnes"></div>
+    <div><label for="filterLigne">Ligne</label><input id="filterLigne" placeholder="Toutes les lignes"></div>
+   </div>
+   <p class="count" id="resultCount"></p>
+   <div id="inventoryResults"></div>
+  </section>
 
- <section class="card">
-  <h2>Inventaire</h2>
-  <div class="filters">
-   <div><label for="filterColonne">Colonne</label><input id="filterColonne" placeholder="Toutes les colonnes"></div>
-   <div><label for="filterLigne">Ligne</label><input id="filterLigne" placeholder="Toutes les lignes"></div>
-  </div>
-  <p class="count" id="resultCount"></p>
-  <div id="inventoryResults"></div>
- </section>
+  <section class="card" id="excelTools">
+   <h2>Gestion avec Excel</h2>
+   <p class="small">Exporte l'inventaire complet ou importe un fichier Excel pour synchroniser la base : ajouts, mises à jour et suppressions.</p>
+   <div class="actions">
+    <button class="primary" id="exportExcelBtn" type="button">↓ Exporter tout en Excel</button>
+    <button class="secondary" id="chooseExcelBtn" type="button">↑ Importer un fichier Excel</button>
+   </div>
+   <input id="excelFileInput" type="file" accept=".xlsx,.xls" hidden>
+   <p class="small" id="excelStatus" role="status" aria-live="polite"></p>
+  </section>
 
+  <section class="card hidden" id="syncPreview" aria-live="polite">
+   <h2>Vérifier la synchronisation</h2>
+   <p class="small" id="syncFileName"></p>
+   <div class="sync-counts">
+    <div><strong id="syncAddCount">0</strong><span>À ajouter</span></div>
+    <div><strong id="syncUpdateCount">0</strong><span>À mettre à jour</span></div>
+    <div><strong id="syncDeleteCount">0</strong><span>À supprimer</span></div>
+    <div><strong id="syncSameCount">0</strong><span>Déjà identiques</span></div>
+   </div>
+   <p class="search-note">Le fichier Excel sera considéré comme l'inventaire complet. Les pinceaux absents du fichier seront supprimés de la base après confirmation.</p>
+   <div id="syncWarnings" class="small"></div>
+   <div class="actions">
+    <button class="primary" id="confirmSyncBtn" type="button">Confirmer la synchronisation</button>
+    <button class="secondary" id="cancelSyncBtn" type="button">Annuler</button>
+   </div>
+  </section>
  </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="config.js"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=6"></script>
+<script src="inventory-tools.js?v=1"></script>
 </body>
 </html>
