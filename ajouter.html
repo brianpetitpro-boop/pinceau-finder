@@ -5,481 +5,73 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#54202b">
 <title>MAIS OU VA CE PINCEAU ? — Ajouter</title>
-<link rel="stylesheet" href="style.css?v=2">
- <link rel="icon" type="image/png" href="image_temporaire.png">
- 
-<style>
-  #saveMessage.save-success {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: #23834a;
-    font-weight: 600;
-    animation: save-message-in .35s ease-out both;
-  }
-
-  .success-check {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 25px;
-    height: 25px;
-    border-radius: 50%;
-    background: #e5f5e9;
-    animation: save-check-pop .4s ease-out both;
-  }
-
-  .success-check svg {
-    width: 15px;
-    height: 15px;
-    stroke: #23834a;
-    stroke-width: 2.5;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  @keyframes save-message-in {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes save-check-pop {
-    from { opacity: 0; transform: scale(.45); }
-    to { opacity: 1; transform: scale(1); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #saveMessage.save-success,
-    .success-check {
-      animation: none;
-    }
-  }
-</style>
-
+<link rel="stylesheet" href="personnalisation.css?v=4">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="icon" type="image/png" href="image_temporaire.png">
 </head>
-<body>
+<body data-page="add">
+
 <header>
  <div class="header-copy">
   <h1>MAIS OU VA CE PINCEAU ?</h1>
   <p>Ajouter ou modifier une fiche pinceau</p>
  </div>
  <div class="header-actions hidden" id="headerActions">
- <a class="btn secondary" href="index.html"> ← </a>
-  <button class="secondary" id="logoutBtn">
-  <svg width="18" height="18" viewBox="0 0 24 24"
-       fill="none" stroke="currentColor"
-       stroke-width="2" stroke-linecap="round"
-       stroke-linejoin="round"
-       style="vertical-align:middle; margin-right:6px;">
-    <path d="M10 17l5-5-5-5"/>
-    <path d="M15 12H3"/>
-    <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
-  </svg>
-</button>
+  <a class="btn secondary" href="index.html" aria-label="Retour à la recherche">←</a>
+  <button class="secondary" id="logoutBtn" aria-label="Déconnexion" title="Déconnexion">⇥</button>
  </div>
 </header>
 
 <main>
  <div id="loginArea"></div>
  <div id="appContent" class="hidden">
-  <div class="card">
-   <h2 id="formTitle">Enregistrer un pinceau</h2>
 
-   <div class="grid">
-    <div>
-     <label for="colonne">Colonne</label>
-     <select id="colonne" name="colonne" placeholder="Rechercher une colonne...">
-    <option value="">Choisir une colonne</option>
-
-    <optgroup label="Principal">
-        <option value="01">01</option>
-        <option value="02">02</option>
-        <option value="03">03</option>
-        <option value="04">04</option>
-        <option value="05">05</option>
-        <option value="06">06</option>
-        <option value="07">07</option>
-        <option value="08">08</option>
-        <option value="09">09</option>
-        <option value="10">10</option>
-        <option value="11">11</option>
-        <option value="12">12</option>
-        <option value="13">13</option>
-        <option value="14">14</option>
-        <option value="15">15</option>
-        <option value="16">16</option>
-    </optgroup>
-
-    <optgroup label="Léonard">
-        <option value="Léo 1">Léo 1</option>
-        <option value="Léo 2">Léo 2</option>
-        <option value="Léo 3">Léo 3</option>
-        <option value="Léo 4">Léo 4</option>
-        <option value="Léo 5">Léo 5</option>
-        <option value="Léo 6">Léo 6</option>
-        <option value="Léo 7">Léo 7</option>
-        <option value="Léo 8">Léo 8</option>
-        <option value="Léo 9">Léo 9</option>
-        <option value="Léo 10">Léo 10</option>
-        <option value="Léo 11">Léo 11</option>
-        <option value="Léo 12">Léo 12</option>
-        <option value="Léo 13">Léo 13</option>
-        <option value="Léo 14">Léo 14</option>
-        <option value="Léo 15">Léo 15</option>
-        <option value="Léo 16">Léo 16</option>
-        <option value="Léo 17">Léo 17</option>
-        <option value="Léo 18">Léo 18</option>
-    </optgroup>
-
-    <optgroup label="Linéo - H/A">
-        <option value="Lin-H/A 1">Lin-H/A 1</option>
-        <option value="Lin-H/A 2">Lin-H/A 2</option>
-        <option value="Lin-H/A 3">Lin-H/A 3</option>
-        <option value="Lin-H/A 4">Lin-H/A 4</option>
-        <option value="Lin-H/A 5">Lin-H/A 5</option>
-        <option value="Lin-H/A 6">Lin-H/A 6</option>
-        <option value="Lin-H/A 7">Lin-H/A 7</option>
-        <option value="Lin-H/A 8">Lin-H/A 8</option>
-        <option value="Lin-H/A 9">Lin-H/A 9</option>
-        <option value="Lin-H/A 10">Lin-H/A 10</option>
-        <option value="Lin-H/A 11">Lin-H/A 11</option>
-    </optgroup>
-
-    <optgroup label="Linéo - Aqua">
-        <option value="Lin-Aqua 1">Lin-Aqua 1</option>
-        <option value="Lin-Aqua 2">Lin-Aqua 2</option>
-        <option value="Lin-Aqua 3">Lin-Aqua 3</option>
-        <option value="Lin-Aqua 4">Lin-Aqua 4</option>
-        <option value="Lin-Aqua 5">Lin-Aqua 5</option>
-        <option value="Lin-Aqua 6">Lin-Aqua 6</option>
-        <option value="Lin-Aqua 7">Lin-Aqua 7</option>
-        <option value="Lin-Aqua 8">Lin-Aqua 8</option>
-        <option value="Lin-Aqua 9">Lin-Aqua 9</option>
-        <option value="Lin-Aqua 10">Lin-Aqua 10</option>
-        <option value="Lin-Aqua 11">Lin-Aqua 11</option>
-    </optgroup>
-
-    <optgroup label="Princeton">
-        <option value="Pri 1">Pri 1</option>
-        <option value="Pri 2">Pri 2</option>
-        <option value="Pri 3">Pri 3</option>
-        <option value="Pri 4">Pri 4</option>
-        <option value="Pri 5">Pri 5</option>
-        <option value="Pri 6">Pri 6</option>
-        <option value="Pri 7">Pri 7</option>
-        <option value="Pri 8">Pri 8</option>
-        <option value="Pri 9">Pri 9</option>
-        <option value="Pri 10">Pri 10</option>
-    </optgroup>
-</select>
-
-    </div>
-    <div>
-     <label for="ligne">Ligne</label>
-     <input id="ligne" inputmode="numeric" placeholder="Ex. 12">
-    </div>
+ <section class="card">
+  <h2 id="formTitle">Enregistrer un pinceau</h2>
+  <div class="grid">
+   <div>
+    <label for="colonne">Colonne</label>
+    <select id="colonne">
+     <option value="">Choisir une colonne</option>
+     <optgroup label="Principal"><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option></optgroup>
+     <optgroup label="Léonard"><option>Léo 1</option><option>Léo 2</option><option>Léo 3</option><option>Léo 4</option><option>Léo 5</option><option>Léo 6</option><option>Léo 7</option><option>Léo 8</option><option>Léo 9</option><option>Léo 10</option><option>Léo 11</option><option>Léo 12</option><option>Léo 13</option><option>Léo 14</option><option>Léo 15</option><option>Léo 16</option><option>Léo 17</option><option>Léo 18</option></optgroup>
+     <optgroup label="Linéo - H/A"><option>Lin-H/A 1</option><option>Lin-H/A 2</option><option>Lin-H/A 3</option><option>Lin-H/A 4</option><option>Lin-H/A 5</option><option>Lin-H/A 6</option><option>Lin-H/A 7</option><option>Lin-H/A 8</option><option>Lin-H/A 9</option><option>Lin-H/A 10</option><option>Lin-H/A 11</option></optgroup>
+     <optgroup label="Linéo - Aqua"><option>Lin-Aqua 1</option><option>Lin-Aqua 2</option><option>Lin-Aqua 3</option><option>Lin-Aqua 4</option><option>Lin-Aqua 5</option><option>Lin-Aqua 6</option><option>Lin-Aqua 7</option><option>Lin-Aqua 8</option><option>Lin-Aqua 9</option><option>Lin-Aqua 10</option><option>Lin-Aqua 11</option></optgroup>
+     <optgroup label="Princeton"><option>Pri 1</option><option>Pri 2</option><option>Pri 3</option><option>Pri 4</option><option>Pri 5</option><option>Pri 6</option><option>Pri 7</option><option>Pri 8</option><option>Pri 9</option><option>Pri 10</option></optgroup>
+    </select>
    </div>
-
-   <label for="marque">Marque</label>
-    <select id="marque">
-     <option value="Borciani Bonazzi">Borciani Bonazzi</option>
-     <option value="Da Vinci">Da Vinci</option>
-     <option value="Gerstaecker">Gerstaecker</option>
-     <option value="ILA">ILA</option>
-     <option value="Isabey">Isabey</option>
-     <option value="Jax-Hair">Jax-Hair</option>
-     <option value="Kum">Kum</option>
-     <option value="Léonard">Léonard</option>
-     <option value="Linéo">Linéo</option>
-     <option value="Pébéo">Pébéo</option>
-     <option value="Pentel">Pentel</option>
-     <option value="Raphaël">Raphaël</option>
-     <option value="Royal and Langnickel">Royal and Langnickel</option>
-     <option value="Winsor and Newton">Winsor and Newton</option>
-   </select>
-
-   <label for="famille">Numéro de série / famille de pinceaux</label>
-   <input id="famille" inputmode="numeric" placeholder="Ex. 250">
-
-   <label for="typologie">Typologie</label>
-   <select id="typologie">
-    <option value="Huile / Acrylique">Huile / Acrylique</option>
-    <option value="Aquarelle">Aquarelle</option>
-    <option value="Scolaire">Scolaire</option>
-    <option value="Multi-technique">Multi-technique</option>
-   </select>
-
-   <label for="forme_pointe">Forme de pointe</label>
-   <select id="forme_pointe">
-    <option value="Amande">Amande</option>
-    <option value="Biseau">Biseau</option>
-    <option value="Brosse">Brosse</option>
-    <option value="Carrée et biseautée">Carrée et biseautée</option>
-    <option value="Eventail">Eventail</option>
-    <option value="Eventail cranté">Eventail cranté</option>
-    <option value="Langue de chat">Langue de chat</option>
-    <option value="Mouilleur">Mouilleur</option>
-    <option value="Palette">Palette</option>
-    <option value="Peigne">Peigne</option>
-    <option value="Pied de biche">Pied de biche</option>
-    <option value="Pinceau à brèche">Pinceau à brèche</option>
-    <option value="Pinceau à chiqueter">Pinceau à chiqueter</option>
-    <option value="Plate">Plate</option>
-    <option value="Plate courte">Plate courte</option>
-    <option value="Plate longue">Plate longue</option>
-    <option value="Queue de baleine">Queue de baleine</option>
-    <option value="Queue de morue">Queue de morue</option>
-    <option value="Ronde">Ronde</option>
-    <option value="Ronde courte">Ronde courte</option>
-    <option value="Ronde longue">Ronde longue</option>
-    <option value="Sabre">Sabre</option>
-    <option value="Spalter">Spalter</option>
-    <option value="Traceur">Traceur</option>
-    <option value="Trainard">Trainard</option>
-    <option value="Trident">Trident</option>
-    <option value="Usée bombée">Usée bombée</option>
-</select>
-
-   <div class="fiber-options">
-    <label><input type="radio" name="type_fibres" id="fibres_naturelles" value="naturelles"> Fibres Naturelles </label>
-    <label><input type="radio" name="type_fibres" id="fibres_synthetiques" value="synthetiques"> Fibres Synthétiques </label>
-   </div><br>
-
-   <hr>
-
-   <label for="code_barres">Code-barres</label>
-   <div class="grid">
-    <input id="code_barres" inputmode="numeric" placeholder="Saisir le code-barres">
-    <button class="secondary" id="openScanner" type="button">▣ Scanneur vidéo</button>
-   </div>
-
-   <label for="reference_magasin">Référence magasin</label>
-   <input id="reference_magasin" inputmode="numeric" placeholder="Saisir la référence magasin">
-
-   <label for="taille">Taille du pinceau</label>
-   <input id="taille" inputmode="numeric" type="text" placeholder="Ex. 3, 12, 3/0, 5/0">
-
-   <label for="commentaire">Commentaire</label>
-   <textarea id="commentaire" placeholder="Ajouter un commentaire..."></textarea>
-   <div class="comment-actions">
-    <button class="secondary" type="button" id="clearComment">Effacer le commentaire</button>
-   </div>
-
-   <div class="actions">
-    <button class="primary" id="saveBtn">Enregistrer</button>
-    <button class="secondary hidden" id="cancelBtn">Annuler la modification</button>
-   </div>
-   <p class="small" id="saveMessage" role="status"></p>
+   <div><label for="ligne">Ligne</label><input id="ligne" inputmode="numeric" placeholder="Ex. 12"></div>
   </div>
- </div>
-
- <div class="card hidden" id="scannerCard">
-  <h2>Scanner le code-barres</h2>
-  <video id="video" playsinline muted></video>
-  <p class="small" id="scanStatus"></p>
-  <div class="actions">
-   <button class="danger" id="closeScanner">Fermer le scanner</button>
+  <label for="marque">Marque</label>
+  <select id="marque"><option>Borciani Bonazzi</option><option>Da Vinci</option><option>Gerstaecker</option><option>ILA</option><option>Isabey</option><option>Jax-Hair</option><option>Kum</option><option>Léonard</option><option>Linéo</option><option>Pébéo</option><option>Pentel</option><option>Raphaël</option><option>Royal and Langnickel</option><option>Winsor and Newton</option></select>
+  <label for="famille">Numéro de série / famille de pinceaux</label><input id="famille" inputmode="numeric" placeholder="Ex. 250">
+  <label for="typologie">Typologie</label>
+  <select id="typologie"><option>Huile / Acrylique</option><option>Aquarelle</option><option>Scolaire</option><option>Multi-technique</option></select>
+  <label for="forme_pointe">Forme de pointe</label>
+  <select id="forme_pointe"><option>Amande</option><option>Biseau</option><option>Brosse</option><option>Carrée et biseautée</option><option>Eventail</option><option>Eventail cranté</option><option>Langue de chat</option><option>Mouilleur</option><option>Palette</option><option>Peigne</option><option>Pied de biche</option><option>Pinceau à brèche</option><option>Pinceau à chiqueter</option><option>Plate</option><option>Plate courte</option><option>Plate longue</option><option>Queue de baleine</option><option>Queue de morue</option><option>Ronde</option><option>Ronde courte</option><option>Ronde longue</option><option>Sabre</option><option>Spalter</option><option>Traceur</option><option>Trainard</option><option>Trident</option><option>Usée bombée</option></select>
+  <div class="fiber-options">
+   <label><input type="radio" name="type_fibres" id="fibres_naturelles" value="naturelles"> Fibres naturelles</label>
+   <label><input type="radio" name="type_fibres" id="fibres_synthetiques" value="synthetiques"> Fibres synthétiques</label>
   </div>
+  <hr>
+  <label for="code_barres">Code-barres</label>
+  <div class="grid"><input id="code_barres" inputmode="numeric" placeholder="Saisir le code-barres"><button class="secondary" id="openScanner" type="button">▣ Scanneur vidéo</button></div>
+  <label for="reference_magasin">Référence magasin</label><input id="reference_magasin" inputmode="numeric" placeholder="Saisir la référence magasin">
+  <label for="taille">Taille du pinceau</label><input id="taille" type="text" placeholder="Ex. 3, 12, 3/0, 5/0">
+  <label for="commentaire">Commentaire</label><textarea id="commentaire" placeholder="Ajouter un commentaire..."></textarea>
+  <div class="comment-actions"><button class="secondary" type="button" id="clearComment">Effacer le commentaire</button></div>
+  <div class="actions"><button class="primary" id="saveBtn">Enregistrer</button><button class="secondary hidden" id="cancelBtn">Annuler la modification</button></div>
+  <p class="small" id="saveMessage" role="status"></p>
+ </section>
+ <section class="card hidden" id="scannerCard">
+  <h2>Scanner le code-barres</h2><video id="video" playsinline muted></video><p class="small" id="scanStatus" role="status"></p>
+  <div class="actions"><button class="danger" id="closeScanner">Fermer le scanner</button></div>
+ </section>
+
  </div>
 </main>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="common.js"></script>
-<script>
-let editingId=null,stream=null,detector=null,scanning=false;
-const params=new URLSearchParams(location.search);
-
-function formData(){
- return {
-  colonne:$("colonne").value.trim(),
-  ligne:$("ligne").value.trim(),
-  taille:$("taille").value.trim(),
-  marque:$("marque").value,
-  famille:$("famille").value.trim(),
-  typologie:$("typologie").value,
-  forme_pointe:$("forme_pointe").value,
-  fibres_naturelles:$("fibres_naturelles").checked,
-  fibres_synthetiques:$("fibres_synthetiques").checked,
-  code_barres:$("code_barres").value.trim(),
-  reference_magasin:$("reference_magasin").value.trim(),
-  commentaire:$("commentaire").value.trim()
- };
-}
-
-function fillForm(r){
- for(const k of ["colonne","ligne","taille","famille","marque","typologie","forme_pointe","code_barres","reference_magasin","commentaire"]){
-  $(k).value=r[k]||"";
- }
- $("fibres_naturelles").checked=!!r.fibres_naturelles;
- $("fibres_synthetiques").checked=!!r.fibres_synthetiques;
-}
-
-function showSaveSuccess() {
-  const message = $("saveMessage");
-
-  message.classList.remove("save-success");
-
-  message.innerHTML = `
-    <span class="success-check" aria-hidden="true">
-      <svg viewBox="0 0 16 16">
-        <path d="M3 8.5 6.3 12 13 4.5"/>
-      </svg>
-    </span>
-    <span>Pinceau enregistré avec succès !</span>
-  `;
-
-  message.classList.add("save-success");
-
-  if (showSaveSuccess.timer) {
-    clearTimeout(showSaveSuccess.timer);
-  }
-
-  showSaveSuccess.timer = setTimeout(() => {
-    message.classList.remove("save-success");
-    message.textContent = "";
-  }, 1500);
-}
-
- 
-function resetAfterAdd(){
- $("code_barres").value="";
- $("reference_magasin").value="";
- $("taille").value = "";
- $("formTitle").textContent="Pinceau enregistré · suivant";
- $("saveBtn").textContent="Enregistrer le pinceau suivant";
- $("code_barres").focus();
-}
-
-async function loadEdit(){
- editingId=params.get("id");
- if(!editingId)return;
- const {data,error}=await supabaseClient.from(TABLE).select("*").eq("id",editingId).single();
- if(error)throw error;
- fillForm(data);
- $("formTitle").textContent="Modifier un pinceau";
- $("saveBtn").textContent="Enregistrer les modifications";
- $("cancelBtn").classList.remove("hidden");
-}
-
-async function saveRecord(){
- const values=formData();
- if(!values.colonne||!values.ligne){
-  alert("Renseigne au minimum la colonne et la ligne.");
-  return;
- }
- if(values.fibres_naturelles&&values.fibres_synthetiques){
-  alert("Choisis un seul type de fibres.");
-  return;
- }
-
- const user=await currentUser();
-
- if(values.code_barres||values.reference_magasin){
-  const conditions=[
-   values.code_barres?`code_barres.eq.${values.code_barres}`:null,
-   values.reference_magasin?`reference_magasin.eq.${values.reference_magasin}`:null
-  ].filter(Boolean).join(",");
-
-  const {data:dups,error:dupError}=await supabaseClient.from(TABLE).select("id").or(conditions).limit(1);
-  if(dupError)throw dupError;
-
-  if(dups?.some(x=>x.id!==editingId)&&!confirm("Un pinceau avec ce code-barres ou cette référence existe déjà. Enregistrer quand même ?"))return;
- }
-
- let request;
- if(editingId){
-  request=supabaseClient.from(TABLE).update(values).eq("id",editingId);
- }else{
-  request=supabaseClient.from(TABLE).insert({...values,user_id:user.id});
- }
-
- const {error}=await request;
- if(error)throw error;
-
- if(editingId){
-  alert("Fiche modifiée.");
-  location.href="index.html";
- }else{
-  resetAfterAdd();
-  showSaveSuccess();
- }
-}
-
-$("saveBtn").onclick=()=>saveRecord().catch(e=>alert("Enregistrement impossible : "+e.message));
-$("cancelBtn").onclick=()=>location.href="index.html";
-$("logoutBtn").onclick=signOut;
-$("clearComment").onclick=()=>{
- $("commentaire").value="";
- $("commentaire").focus();
-};
-
-async function startScanner(){
- $("scannerCard").classList.remove("hidden");
- $("scanStatus").textContent="Demande d’autorisation à Chrome…";
- if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){
-  $("scanStatus").textContent="La caméra nécessite une adresse HTTPS et un navigateur compatible.";
-  return;
- }
- try{
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
-  $("video").srcObject=stream;
-  await $("video").play();
-  if(!("BarcodeDetector"in window)){
-   $("scanStatus").textContent="Lecture automatique non disponible sur ce navigateur.";
-   return;
-  }
-  detector=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128","code_39","itf","codabar"]});
-  $("scanStatus").textContent="Place le code devant l’objectif.";
-  scanLoop();
- }catch(e){
-  $("scanStatus").textContent="Impossible d’ouvrir la caméra : "+e.message;
-  stopScanner(false);
- }
-}
-
-async function scanLoop(){
- if(!stream||scanning)return;
- scanning=true;
- try{
-  while(stream){
-   const v=$("video");
-   if(v.readyState>=2){
-    const codes=await detector.detect(v);
-    if(codes.length){
-     $("code_barres").value=codes[0].rawValue;
-     stopScanner();
-     break;
-    }
-   }
-   await new Promise(r=>setTimeout(r,180));
-  }
- }catch(e){
-  $("scanStatus").textContent="Lecture impossible. Essaie de mieux éclairer le code.";
- }
- scanning=false;
-}
-
-function stopScanner(hide=true){
- if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
- $("video").srcObject=null;
- if(hide)$("scannerCard").classList.add("hidden");
- scanning=false;
-}
-$("openScanner").onclick=startScanner;
-$("closeScanner").onclick=()=>stopScanner();
-
-(async()=>{
- if(!window.PINCEAU_SUPABASE_URL||window.PINCEAU_SUPABASE_URL.includes("VOTRE-PROJET")){
-  $("loginArea").innerHTML='<div class="card"><strong>Configuration nécessaire</strong></div>';
-  return;
- }
- await setupAuth(async()=>{
-  $("headerActions").classList.remove("hidden");
-  await loadEdit();
- });
-})().catch(e=>alert("Erreur de chargement : "+e.message));
-</script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

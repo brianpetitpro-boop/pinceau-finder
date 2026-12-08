@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="fr">
 <head>
@@ -6,10 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#54202b">
 <title>MAIS OU VA CE PINCEAU ? — Inventaire</title>
-<link rel="stylesheet" href="style.css?v=2">
- <link rel="icon" type="image/png" href="image_temporaire.png">
+<link rel="stylesheet" href="personnalisation.css?v=4">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="icon" type="image/png" href="image_temporaire.png">
 </head>
-<body>
+<body data-page="inventory">
 
 <header>
  <div class="header-copy">
@@ -17,188 +17,29 @@
   <p>Inventaire des pinceaux</p>
  </div>
  <div class="header-actions hidden" id="headerActions">
-  <a class="btn secondary" href="index.html"> ← </a>
-  <button class="secondary" id="logoutBtn">
-  <svg width="18" height="18" viewBox="0 0 24 24"
-       fill="none" stroke="currentColor"
-       stroke-width="2" stroke-linecap="round"
-       stroke-linejoin="round"
-       style="vertical-align:middle; margin-right:6px;">
-    <path d="M10 17l5-5-5-5"/>
-    <path d="M15 12H3"/>
-    <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
-</button>
+  <a class="btn secondary" href="index.html" aria-label="Retour à la recherche">←</a>
+  <button class="secondary" id="logoutBtn" aria-label="Déconnexion" title="Déconnexion">⇥</button>
  </div>
 </header>
 
 <main>
  <div id="loginArea"></div>
-
  <div id="appContent" class="hidden">
-  <div class="card">
-   <h2>Inventaire</h2>
 
-   <div class="filters">
-    <div>
-     <label for="filterColonne">Colonne</label>
-     <input id="filterColonne" placeholder="Toutes les colonnes">
-    </div>
-    <div>
-     <label for="filterLigne">Ligne</label>
-     <input id="filterLigne" placeholder="Toutes les lignes">
-    </div>
-   </div>
-
-   <p class="count" id="resultCount"></p>
-   <div id="inventoryResults"></div>
+ <section class="card">
+  <h2>Inventaire</h2>
+  <div class="filters">
+   <div><label for="filterColonne">Colonne</label><input id="filterColonne" placeholder="Toutes les colonnes"></div>
+   <div><label for="filterLigne">Ligne</label><input id="filterLigne" placeholder="Toutes les lignes"></div>
   </div>
+  <p class="count" id="resultCount"></p>
+  <div id="inventoryResults"></div>
+ </section>
+
  </div>
 </main>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="common.js"></script>
-
-<script>
-let records=[];
-
-function typologieClass(typologie){
- const t=String(typologie||"").toLocaleLowerCase("fr");
-
- if(t.includes("aquarelle")) return "typologie-aquarelle";
- if(t.includes("huile")) return "typologie-huile";
- if(t.includes("scolaire")) return "typologie-scolaire";
- if(t.includes("multi")) return "typologie-multi";
-
- return "";
-}
-
-function card(r){
- const fibres=r.fibres_naturelles
-  ?"Naturelles"
-  :r.fibres_synthetiques
-   ?"Synthétiques"
-   :"Non renseignées";
-
- return `<div class="result ${typologieClass(r.typologie)}">
-  <div class="itemtop">
-   <strong>${esc(r.marque||'Marque non renseignée')} · ${esc(r.famille||'Famille non renseignée')} · Référence magasin : ${esc(r.reference_magasin||'—')}</strong>
-   <span class="pill">Taille : ${esc(r.taille||'Non renseignée')} · Usage :${esc(r.typologie||'—')}</span>
-  </div>
-  <div class="loc">
-   <div><span class="small">COLONNE</span><strong>${esc(r.colonne||'—')}</strong></div>
-   <div><span class="small">LIGNE</span><strong>${esc(r.ligne||'—')}</strong></div>
-  </div>
-  <div class="itemmeta">
-   Forme de pointe : ${esc(r.forme_pointe||'Non renseignée')}<br>
-   Fibres : ${esc(fibres)}<br>
-   Code-barres : ${esc(r.code_barres||'—')}<br>
-  </div>
-  ${r.commentaire?`<div class="itemmeta"><strong>Commentaire :</strong> ${esc(r.commentaire)}</div>`:''}
-  <div class="actions">
-   <a class="btn secondary" href="ajouter.html?id=${encodeURIComponent(r.id)}">Modifier</a>
-   <button class="danger" data-delete="${esc(r.id)}">Supprimer</button>
-  </div>
- </div>`;
-}
-
-// Convertit les tailles en valeurs permettant le tri souhaité.
-// Exemple : 3/0 = -3, 2/0 = -2, 1/0 = -1, 0 = 0, 1 = 1.
-function taillePourTri(value){
- const t=String(value||"").trim().replace(",",".");
- if(!t)return Number.POSITIVE_INFINITY;
-
- const fraction=t.match(/^(\d+(?:\.\d+)?)\s*\/\s*0$/);
- if(fraction)return -Number(fraction[1]);
-
- const nombre=Number(t);
- if(Number.isFinite(nombre))return nombre;
-
- return Number.POSITIVE_INFINITY;
-}
-
-function comparerTailles(a,b){
- const va=taillePourTri(a.taille);
- const vb=taillePourTri(b.taille);
-
- if(va!==vb)return va-vb;
-
- return String(a.taille||"").localeCompare(String(b.taille||""),"fr",{numeric:true});
-}
-
-function comparerEmplacements(a,b){
- const colonne=String(a.colonne||"").localeCompare(
-  String(b.colonne||""),"fr",{numeric:true,sensitivity:"base"}
- );
- if(colonne!==0)return colonne;
-
- const ligne=String(a.ligne||"").localeCompare(
-  String(b.ligne||""),"fr",{numeric:true,sensitivity:"base"}
- );
- if(ligne!==0)return ligne;
-
- return comparerTailles(a,b);
-}
-
-function renderInventory(){
- const colonne=$("filterColonne").value.trim().toLocaleLowerCase("fr");
- const ligne=$("filterLigne").value.trim().toLocaleLowerCase("fr");
-
- const filtered=records.filter(r=>{
-  const matchColonne=!colonne||
-   String(r.colonne||"").trim().toLocaleLowerCase("fr")===colonne;
-
-  const matchLigne=!ligne||
-   String(r.ligne||"").trim().toLocaleLowerCase("fr")===ligne;
-
-  return matchColonne&&matchLigne;
- });
-
- filtered.sort(comparerEmplacements);
-
- $("resultCount").textContent=
-  filtered.length+" pinceau(x) affiché(s) sur "+records.length;
-
- $("inventoryResults").innerHTML=filtered.length
-  ?filtered.map(card).join("")
-  :'<p class="small">Aucun pinceau ne correspond à ces critères.</p>';
-
- document.querySelectorAll("[data-delete]").forEach(b=>{
-  b.onclick=()=>deleteRecord(b.dataset.delete);
- });
-}
-
-async function refresh(){
- records=await loadUserPinceaux();
- renderInventory();
-}
-
-async function deleteRecord(id){
- if(!confirm("Supprimer définitivement cette fiche ?"))return;
-
- const {error}=await supabaseClient.from(TABLE).delete().eq("id",id);
-
- if(error)alert("Suppression impossible : "+error.message);
- else await refresh();
-}
-
-$("filterColonne").addEventListener("input",renderInventory);
-$("filterLigne").addEventListener("input",renderInventory);
-$("logoutBtn").onclick=signOut;
-
-(async()=>{
- if(!window.PINCEAU_SUPABASE_URL||
-    window.PINCEAU_SUPABASE_URL.includes("VOTRE-PROJET")){
-  $("loginArea").innerHTML=
-   '<div class="card"><strong>Configuration nécessaire</strong></div>';
-  return;
- }
-
- await setupAuth(async()=>{
-  $("headerActions").classList.remove("hidden");
-  await refresh();
- });
-})().catch(e=>alert("Erreur de chargement : "+e.message));
-</script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

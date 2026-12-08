@@ -1,0 +1,38 @@
+REFONTE PINCEAU FINDER — INSTALLATION
+
+Fichiers à ajouter/remplacer dans le dépôt GitHub :
+- index.html
+- recherche+.html (nouveau)
+- ajouter.html
+- inventaire.html
+- personnalisation.css (nouveau)
+- style.css
+- app.js (nouveau)
+
+À CONSERVER SANS MODIFICATION :
+- config.js : conserve les paramètres Supabase déjà présents.
+- image_temporaire.png : conserve le favicon.
+
+Les pages chargent personnalisation.css avant style.css :
+personnalisation.css contient les variables (couleurs, espacements, arrondis).
+style.css contient toutes les règles CSS.
+
+Le JavaScript des pages est regroupé dans app.js. common.js n'est plus chargé
+par les pages refondues ; il peut rester dans le dépôt, sans être utilisé.
+
+Ordre conseillé :
+1. Ajouter personnalisation.css et app.js.
+2. Remplacer style.css.
+3. Remplacer index.html, ajouter.html et inventaire.html.
+4. Ajouter recherche+.html.
+5. Ne pas supprimer config.js.
+6. Tester sur GitHub Pages après publication, avec Ctrl+F5.
+
+IMPORTANT :
+- Les tests automatiques de syntaxe ne peuvent pas vérifier une connexion
+  réelle à Supabase ni l'accès à la caméra.
+- Le scanner dépend du navigateur : BarcodeDetector n'est pas disponible
+  partout. Le site doit être servi en HTTPS pour demander la caméra.
+- Les recherches textuelles (hors commentaire) sont des correspondances
+  exactes sans tenir compte des majuscules/minuscules. Le commentaire cherche
+  une expression contenue dans le texte.

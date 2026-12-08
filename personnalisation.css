@@ -1,0 +1,26 @@
+/* PERSONNALISATION DU SITE
+   Modifie uniquement les valeurs ci-dessous pour adapter l'apparence. */
+:root {
+  --couleur-fond: #ffffff;
+  --couleur-carte: #ffffff;
+  --couleur-texte: #171717;
+  --couleur-texte-secondaire: #666666;
+  --couleur-principale: #54202b;
+  --couleur-entete: #111111;
+  --couleur-bordure: #dedede;
+  --couleur-champ: #ffffff;
+  --couleur-champ-survol: #faf6f5;
+  --couleur-bouton-secondaire: #eeeeee;
+  --couleur-danger: #eeeeee;
+
+  --couleur-aquarelle: #d9ecff;
+  --couleur-huile: #ffdddd;
+  --couleur-scolaire: #fff2b8;
+  --couleur-multi: #d9f3df;
+
+  --largeur-contenu: 760px;
+  --rayon-carte: 16px;
+  --rayon-champ: 10px;
+  --rayon-bouton: 12px;
+  --espace-page: 16px;
+}
