@@ -89,7 +89,91 @@
    <div class="grid">
     <div>
      <label for="colonne">Colonne</label>
-     <input id="colonne" inputmode="numeric" placeholder="Ex. 07">
+     <select id="colonne" name="colonne" placeholder="Rechercher une colonne...">
+    <option value="">Choisir une colonne</option>
+
+    <optgroup label="Principal">
+        <option value="01">01</option>
+        <option value="02">02</option>
+        <option value="03">03</option>
+        <option value="04">04</option>
+        <option value="05">05</option>
+        <option value="06">06</option>
+        <option value="07">07</option>
+        <option value="08">08</option>
+        <option value="09">09</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12">12</option>
+        <option value="13">13</option>
+        <option value="14">14</option>
+        <option value="15">15</option>
+        <option value="16">16</option>
+    </optgroup>
+
+    <optgroup label="Léo">
+        <option value="Léo 1">Léo 1</option>
+        <option value="Léo 2">Léo 2</option>
+        <option value="Léo 3">Léo 3</option>
+        <option value="Léo 4">Léo 4</option>
+        <option value="Léo 5">Léo 5</option>
+        <option value="Léo 6">Léo 6</option>
+        <option value="Léo 7">Léo 7</option>
+        <option value="Léo 8">Léo 8</option>
+        <option value="Léo 9">Léo 9</option>
+        <option value="Léo 10">Léo 10</option>
+        <option value="Léo 11">Léo 11</option>
+        <option value="Léo 12">Léo 12</option>
+        <option value="Léo 13">Léo 13</option>
+        <option value="Léo 14">Léo 14</option>
+        <option value="Léo 15">Léo 15</option>
+        <option value="Léo 16">Léo 16</option>
+        <option value="Léo 17">Léo 17</option>
+        <option value="Léo 18">Léo 18</option>
+    </optgroup>
+
+    <optgroup label="Lin-H/A">
+        <option value="Lin-H/A 1">Lin-H/A 1</option>
+        <option value="Lin-H/A 2">Lin-H/A 2</option>
+        <option value="Lin-H/A 3">Lin-H/A 3</option>
+        <option value="Lin-H/A 4">Lin-H/A 4</option>
+        <option value="Lin-H/A 5">Lin-H/A 5</option>
+        <option value="Lin-H/A 6">Lin-H/A 6</option>
+        <option value="Lin-H/A 7">Lin-H/A 7</option>
+        <option value="Lin-H/A 8">Lin-H/A 8</option>
+        <option value="Lin-H/A 9">Lin-H/A 9</option>
+        <option value="Lin-H/A 10">Lin-H/A 10</option>
+        <option value="Lin-H/A 11">Lin-H/A 11</option>
+    </optgroup>
+
+    <optgroup label="Lin-Aqua">
+        <option value="Lin-Aqua 1">Lin-Aqua 1</option>
+        <option value="Lin-Aqua 2">Lin-Aqua 2</option>
+        <option value="Lin-Aqua 3">Lin-Aqua 3</option>
+        <option value="Lin-Aqua 4">Lin-Aqua 4</option>
+        <option value="Lin-Aqua 5">Lin-Aqua 5</option>
+        <option value="Lin-Aqua 6">Lin-Aqua 6</option>
+        <option value="Lin-Aqua 7">Lin-Aqua 7</option>
+        <option value="Lin-Aqua 8">Lin-Aqua 8</option>
+        <option value="Lin-Aqua 9">Lin-Aqua 9</option>
+        <option value="Lin-Aqua 10">Lin-Aqua 10</option>
+        <option value="Lin-Aqua 11">Lin-Aqua 11</option>
+    </optgroup>
+
+    <optgroup label="Pri">
+        <option value="Pri 1">Pri 1</option>
+        <option value="Pri 2">Pri 2</option>
+        <option value="Pri 3">Pri 3</option>
+        <option value="Pri 4">Pri 4</option>
+        <option value="Pri 5">Pri 5</option>
+        <option value="Pri 6">Pri 6</option>
+        <option value="Pri 7">Pri 7</option>
+        <option value="Pri 8">Pri 8</option>
+        <option value="Pri 9">Pri 9</option>
+        <option value="Pri 10">Pri 10</option>
+    </optgroup>
+</select>
+
     </div>
     <div>
      <label for="ligne">Ligne</label>
@@ -98,7 +182,22 @@
    </div>
 
    <label for="marque">Marque</label>
-   <input id="marque" placeholder="Nom de la marque">
+    <select id="marque">
+     <option value="Borciani Bonazzi">Borciani Bonazzi</option>
+     <option value="Da Vinci">Da Vinci</option>
+     <option value="Gerstaecker">Gerstaecker</option>
+     <option value="ILA">ILA</option>
+     <option value="Isabey">Isabey</option>
+     <option value="Jax-Hair">Jax-Hair</option>
+     <option value="Kum">Kum</option>
+     <option value="Léonard">Léonard</option>
+     <option value="Linéo">Linéo</option>
+     <option value="Pébéo">Pébéo</option>
+     <option value="Pentel">Pentel</option>
+     <option value="Raphaël">Raphaël</option>
+     <option value="Royal and Langnickel">Royal and Langnickel</option>
+     <option value="Winsor and Newton">Winsor and Newton</option>
+   </select>
 
    <label for="famille">Numéro de série / famille de pinceaux</label>
    <input id="famille" inputmode="numeric" placeholder="Ex. 250">
@@ -142,10 +241,9 @@
     <option value="Usée bombée">Usée bombée</option>
 </select>
 
-   <label>Type de fibres </label>
    <div class="fiber-options">
-    <label><input type="radio" name="type_fibres" id="fibres_naturelles" value="naturelles"> Naturelles </label>
-    <label><input type="radio" name="type_fibres" id="fibres_synthetiques" value="synthetiques"> Synthétiques </label>
+    <label><input type="radio" name="type_fibres" id="fibres_naturelles" value="naturelles"> Fibres Naturelles </label>
+    <label><input type="radio" name="type_fibres" id="fibres_synthetiques" value="synthetiques"> Fibres Synthétiques </label>
    </div><br>
 
    <hr>
@@ -198,7 +296,7 @@ function formData(){
   colonne:$("colonne").value.trim(),
   ligne:$("ligne").value.trim(),
   taille:$("taille").value.trim(),
-  marque:$("marque").value.trim(),
+  marque:$("marque").value,
   famille:$("famille").value.trim(),
   typologie:$("typologie").value,
   forme_pointe:$("forme_pointe").value,
