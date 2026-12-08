@@ -50,12 +50,16 @@ function loginMarkup() {
 async function setupAuth(onConnected) {
   const { data, error } = await supabaseClient.auth.getUser();
   const user = error ? null : data.user;
-  if (user) {
-    $("appContent")?.classList.remove("hidden");
-    $("headerActions")?.classList.remove("hidden");
-    await onConnected(user);
-    return;
-  }
+ if (user) {
+  $("appContent")?.classList.remove("hidden");
+  $("headerActions")?.classList.remove("hidden");
+
+  // Active le bouton de déconnexion
+  $("logoutBtn").onclick = signOut;
+
+  await onConnected(user);
+  return;
+}
   const login = $("loginArea");
   if (login) {
     login.innerHTML = loginMarkup();
