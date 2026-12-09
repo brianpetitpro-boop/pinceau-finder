@@ -7,6 +7,7 @@
 <title>MAIS OU VA CE PINCEAU ? — Inventaire</title>
 <link rel="stylesheet" href="personnalisation.css?v=6">
 <link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="inventory-map.css?v=1">
 <link rel="icon" type="image/png" href="image_temporaire.png">
 </head>
 <body data-page="inventory">
@@ -23,7 +24,14 @@
 <main>
  <div id="loginArea"></div>
  <div id="appContent" class="hidden">
-  <section class="card">
+  <section class="card inventory-visual-card">
+   <h2>Inventaire visuel</h2>
+   <p class="small inventory-help">Vue d’ensemble des 16 colonnes. Molette pour zoomer, boutons +/− ou pincement à deux doigts sur mobile. Déplace la vue en faisant glisser la zone.</p>
+   <div id="inventoryVisual" aria-live="polite"><p class="small">Chargement de l’inventaire…</p></div>
+  </section>
+
+  <!-- Compatibilité conservée avec initInventory() de app.js : ne pas supprimer ces éléments. -->
+  <section class="card inventory-legacy" aria-hidden="true">
    <h2>Inventaire</h2>
    <div class="filters">
     <div><label for="filterColonne">Colonne</label> <select id="filterColonne">
@@ -40,6 +48,7 @@
    <div id="inventoryResults"></div>
   </section>
 
+  <!-- Bloc Excel original conservé : mêmes identifiants et même moteur. -->
   <section class="card" id="excelTools">
    <h2>Gestion avec Excel</h2>
    <p class="small">Exporte l'inventaire complet ou importe un fichier Excel pour synchroniser la base : ajouts, mises à jour et suppressions.</p>
@@ -74,5 +83,6 @@
 <script src="config.js"></script>
 <script src="app.js?v=6"></script>
 <script src="inventory-tools.js?v=1"></script>
+<script src="inventory-map.js?v=1"></script>
 </body>
 </html>
